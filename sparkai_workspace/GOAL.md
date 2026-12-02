@@ -6,7 +6,7 @@
 - Outcome：应用显示名与窗口标题、启动/登录/帮助、Agent 提示词、内置插件 publisher、`naimage-control` 文案统一为 `Sparkvas`；Windows 产物为 `Sparkvas.exe`、`Sparkvas-Unrestricted-Setup-<version>-x64.exe`、`Sparkvas-SparkAPI-Setup-<version>-x64.exe`、`Sparkvas Installer.exe`、`Sparkvas Uninstaller.exe`、`Sparkvas-uninstaller.exe` 与 `Sparkvas.lnk`；覆盖安装时清理旧 `SparkAIWorkSpace*` / `naimage*` 主程序、卸载器与快捷方式。
 - Boundary：保留升级兼容 ABI：`appId=org.sparkai.naimage`、`nsis.guid=887890c3-49de-5e86-9a32-28781d680b7f`、`%APPDATA%\naimage`、`.naimage`、`naimage-studio` 更新 product、`naimage-Restart-Update-*`、`naimage-control`、`sparkai.*` 内部 ID 与 `SPARKAI_*` 访问策略。不改 `sparkai-extension/`，不发起真实付费模型请求，不创建 tag/Release 或上传二进制。
 - Acceptance：`typecheck` 与直接影响品牌的 selftest、真实隔离 Electron UI 品牌可见性、production Windows 打包、packaged smoke、品牌安装器 `/S` 原位升级及注册/快捷方式/数据保留审计、Goal/Progress/上下文地图同步、普通 commit 与 `origin/main` push。剩余边界与证据见 [PROGRESS.md](PROGRESS.md)。
-- 交付结果：品牌 selftest、隔离 Electron、打包、packaged smoke、安装器 UI smoke 与 `/S` 原位升级均已实际执行。安装器 `release/Sparkvas-Unrestricted-Setup-1.0.9-x64.exe`（110,246,912 B，SHA-256 `a5600e8934d56ac9b8f86cf0a26e0b8d0273cb442e6291c7003b6b8f0b866f0f`）已升级 `E:\sparkai-workspace\naimage`，注册名、EXE、快捷方式与数据保留审计通过。EXE 身份、日志和报告链接见 [PROGRESS.md](PROGRESS.md)。
+- 交付结果：品牌 selftest、隔离 Electron、打包、packaged smoke、安装器 UI smoke 与 `/S` 原位升级均已实际执行。安装器 `release/Sparkvas-Unrestricted-Setup-1.0.9-x64.exe`（110,246,912 B，SHA-256 `a5600e8934d56ac9b8f86cf0a26e0b8d0273cb442e6291c7003b6b8f0b866f0f`）已升级 `E:\sparkai-workspace\naimage`，注册名、EXE、快捷方式与数据保留审计通过。本地工作区目录已从 `E:\003Projects\SparkAI-WorkSpace` 重命名为 `E:\003Projects\Sparkvas`；两处历史 linked worktree 经 `git worktree repair` 恢复，安装身份与 16 项用户数据复核未变化。EXE 身份、日志和报告链接见 [PROGRESS.md](PROGRESS.md)。
 
 ## 当前任务 · 选图修改（2026-11-25，本地开发交付已安装）
 
