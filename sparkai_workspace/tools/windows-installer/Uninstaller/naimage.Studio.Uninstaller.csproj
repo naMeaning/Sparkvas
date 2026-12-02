@@ -13,12 +13,12 @@
     <DebugType>none</DebugType>
     <DebugSymbols>false</DebugSymbols>
     <ApplicationIcon>../../../assets/windows/naimage.ico</ApplicationIcon>
-    <AssemblyName>SparkAI WorkSpace Uninstaller</AssemblyName>
+    <AssemblyName>Sparkvas Uninstaller</AssemblyName>
     <RootNamespace>Naimage.WindowsInstaller</RootNamespace>
-    <Title>SparkAI WorkSpace Uninstaller</Title>
+    <Title>Sparkvas Uninstaller</Title>
     <Company>namean</Company>
-    <Product>SparkAI WorkSpace</Product>
-    <Description>SparkAI WorkSpace 透明玻璃卸载程序</Description>
+    <Product>Sparkvas</Product>
+    <Description>Sparkvas 透明玻璃卸载程序</Description>
     <Copyright>Copyright © 2026 namean</Copyright>
     <NeutralLanguage>zh-CN</NeutralLanguage>
     <Version Condition="'$(ProductVersion)' != ''">$(ProductVersion)</Version>

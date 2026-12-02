@@ -1,8 +1,8 @@
-# SparkAI WorkSpace Harness
+# Sparkvas Harness
 
 ## Purpose
 
-This workspace contains the SparkAI WorkSpace desktop client and a small optional extension service. The user's stock New API deployment is external to this workspace and must remain independently upgradeable.
+This workspace contains the Sparkvas desktop client and a small optional extension service. The user's stock New API deployment is external to this workspace and must remain independently upgradeable.
 
 The harness is designed around the operating preferences established in the Nimage conversations: ship useful product increments quickly, keep the implementation small and maintainable, verify the affected user path rather than mechanically running every check, and never describe an unverified result as complete.
 

@@ -1,4 +1,4 @@
-# SparkAI WorkSpace 文档索引
+# Sparkvas 文档索引
 
 - [Sparkvas 工作流优先重构方案（2026-11-20）](SPARKVAS_WORKFLOW_FIRST_REFACTOR_2026-11-20.md)：当前首版范围、迁移与验收场景；近期交付见 [Progress](../PROGRESS.md)。
 
@@ -11,7 +11,7 @@
 - [AI-Native 第三期本地验证与交付](AI_NATIVE_CONTEXT_VALIDATION_2026-10-20.md)：项目知识、成果检索与便携需求模板；本地合同证据与模型能力边界。
 - [AI-Native 第二期本地验证与交付](AI_NATIVE_CREATION_VALIDATION_2026-10-20.md)：结构化创作要求、成果验收与定向修改；当前开发证据与未验证边界。
 
-当前公开正式版本为 1.0.9。仓库 `main` 的后续本地开发改进不代表已进入该 Release；下载版本与正式发布状态以 [GitHub Releases](https://github.com/naMeaning/SparkAI-WorkSpace/releases) 为准。当前开发版的本地验证状态见 [Progress](../PROGRESS.md)。
+当前公开正式版本为 1.0.9。仓库 `main` 的后续本地开发改进不代表已进入该 Release；下载版本与正式发布状态以 [GitHub Releases](https://github.com/naMeaning/Sparkvas/releases) 为准。当前开发版的本地验证状态见 [Progress](../PROGRESS.md)。
 
 ## 面向用户的使用文档
 
@@ -52,10 +52,10 @@
 
 ## 发布基线
 
-2026-10-10：1.0.9 已正式发布。完整 `release:final` 报告为 `.diagnostics/release/final-release-2026-10-10T05-57-58-538Z/orchestrator-report.json`，远端资产核验为 `.diagnostics/release/publish-v1.0.9-2026-10-10/remote-assets-verification.json`；Release 位于 [GitHub v1.0.9](https://github.com/naMeaning/SparkAI-WorkSpace/releases/tag/v1.0.9)。
+2026-10-10：1.0.9 已正式发布。完整 `release:final` 报告为 `.diagnostics/release/final-release-2026-10-10T05-57-58-538Z/orchestrator-report.json`，远端资产核验为 `.diagnostics/release/publish-v1.0.9-2026-10-10/remote-assets-verification.json`；Release 位于 [GitHub v1.0.9](https://github.com/naMeaning/Sparkvas/releases/tag/v1.0.9)。
 
 - [正式发布清单](./RELEASE_CHECKLIST.md)：每个版本的文档冻结、完整门禁、制品验签、GitHub Release 上传与复核顺序。
-- 发布项目/GitHub Release 展示名：`SparkAI-WorkSpace`；应用内展示名仍为 `SparkAI WorkSpace`，`naimage-studio` 更新 product 和 `naimage-*` 兼容标识不变。
+- 发布项目、GitHub Release 与应用内展示名统一为 `Sparkvas`（仓库 `naMeaning/Sparkvas`），`naimage-studio` 更新 product 和 `naimage-*` 兼容标识不变。
 - [1.0.0 发布说明](./RELEASE_1.0.0.md)
 - [1.0.1 发布说明](./RELEASE_1.0.1.md)
 - [1.0.2 发布说明](./RELEASE_1.0.2.md)

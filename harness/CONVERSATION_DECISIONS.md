@@ -21,7 +21,7 @@ Older conversations are represented through the maintained product documents whe
 
 | ID | Status | Decision | Current authority |
 | --- | --- | --- | --- |
-| D-01 | active | SparkAI WorkSpace is a free Agent image-generation workspace (Agent 生图工作台), with one project Agent and an infinite result canvas. | User direction (2026-10-17), `sparkai_workspace/PRODUCT_INTENT.md` |
+| D-01 | active | Sparkvas is a free Agent image-generation workspace (Agent 生图工作台), with one project Agent and an infinite result canvas. | User direction (2026-10-17, 2026-11-16, 2026-12-02), `sparkai_workspace/PRODUCT_INTENT.md`, `sparkai_workspace/docs/adr/0002-brand-sparkvas.md` |
 | D-02 | active | `general`, `commerce`, `social`, and `research` are projections over one project, canvas, session, asset space, TaskScope, plugin system and Agent runtime. | Desktop `AGENTS.md` and product intent |
 | D-03 | active | The right-side project Agent is the single control center. Canvas content is managed results, groups, relations and reusable requirements, not Agent or plan nodes. | Desktop `AGENTS.md` |
 | D-04 | active | Speed and maintainability matter more than forcing a bundle number. Use natural module boundaries; do not add risky split/refactor work merely to pass an advisory size threshold. | User direction, desktop `AGENTS.md` |
@@ -102,3 +102,7 @@ Add a row only after recording the user statement or approved proposal that supp
 ## 2026-10-09 正式发布与更新信任轮换（active）
 
 用户要求推送当前源码并发布正式稳定版，先解决全部正式发布前置条件；确认原更新签名私钥丢失，授权更换密钥并通过完整安装包升级。1.0.9 安装器携带新公钥，最低更新版本提高到 1.0.9；旧版须手动完整安装，不承诺旧公钥接受新清单。保留项目、用户数据和应用兼容身份，新私钥仅存本地忽略目录。唯一只读审查发现客户端遮罩合成失败可能导致重复计费，用户明确要求修复后再发布。未授权新的真实模型请求或触碰日常安装来绕过门禁。
+
+## 2026-12-02 品牌与安装包/仓库改名为 Sparkvas（active）
+
+用户按 2026-11-16 品牌定名决定批准执行全可见品牌 + Windows 打包/安装/卸载/快捷方式改名（方案 A）并推送 `main`，同时将 GitHub 仓库从 `naMeaning/SparkAI-WorkSpace` 改名为 `naMeaning/Sparkvas`。应用内界面、窗口标题、Agent 提示、内置插件发布者、CLI/MCP 描述与活跃文档统一为 `Sparkvas`；Windows 产物切换为 `Sparkvas.exe`、`Sparkvas-Unrestricted-Setup-<version>-x64.exe`、`Sparkvas-SparkAPI-Setup-<version>-x64.exe`、`Sparkvas Installer.exe`、`Sparkvas Uninstaller.exe`、`Sparkvas-uninstaller.exe` 与 `Sparkvas.lnk`，覆盖安装时自动清理旧 `SparkAIWorkSpace*` / `naimage*` 二进制与快捷方式。升级兼容 ABI（`appId=org.sparkai.naimage`、`nsis.guid`、`%APPDATA%\naimage`、`.naimage`、`naimage-studio` 更新 product、`naimage-Restart-Update-*`、`naimage-control`、`sparkai.*` 内部 ID 与访问策略文件名）保持不变。不改动 `sparkai-extension/`，不发起真实付费模型请求，不自动发布正式 GitHub Release/tag。

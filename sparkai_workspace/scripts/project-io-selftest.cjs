@@ -80,7 +80,7 @@ function imageNode(id, assets, extra = {}) {
 }
 
 async function run() {
-  assert.equal(projectIo.applicationName, "SparkAI WorkSpace");
+  assert.equal(projectIo.applicationName, "Sparkvas");
   assert.equal(projectIo.applicationId, "org.sparkai.naimage");
   const metadataProject = projectRecord("metadata-read-only");
   const missingMetadata = projectIo.projectSessionMetadataFromDisk(metadataProject);

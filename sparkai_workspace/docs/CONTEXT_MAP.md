@@ -1,4 +1,4 @@
-# SparkAI WorkSpace 上下文地图
+# Sparkvas 上下文地图
 
 ## 选图修改（2026-11-25）
 
@@ -256,18 +256,18 @@ Grok 消费后报 AggregateError 的桌面回归本地修复与修订 EXE 已验
 
 本仓库只维护桌面创作端和本地 Agent runtime：
 
-- 用户可见产品名称统一为 `SparkAI WorkSpace`。安装后的主程序为 `SparkAIWorkSpace.exe`。App ID、协议头、Automation CLI 和应用数据目录仍沿用既有 `naimage` 路径，避免丢失用户项目。
+- 用户可见产品名称统一为 `Sparkvas`（2026-12-02 起）。安装后的主程序为 `Sparkvas.exe`，安装包为 `Sparkvas-Unrestricted-Setup-<version>-x64.exe` / `Sparkvas-SparkAPI-Setup-<version>-x64.exe`，快捷方式为 `Sparkvas.lnk`。App ID、协议头、Automation CLI 和应用数据目录仍沿用既有 `naimage` 路径，升级兼容标识不改写，避免丢失用户项目；品牌壳升级时清理旧 `SparkAIWorkSpace*` / `naimage*` 二进制与快捷方式。
 
 - Electron 主进程负责窗口、IPC、项目文件、用户会话、远端请求、图片工作线程和更新。
 - React Renderer 负责工作台、无限画布、项目 Agent UI、图片容器、需求节点和成果呈现。
 - `agent-runtime.cjs` 负责 Prompt/画布上下文组装、压缩编排、模型协议循环与工具执行；SQLite/JSON memory、Prompt/FastMemory 持久化、tool schema 和 Responses/Chat 响应解析由 `runtime/` 专属模块持有，但均不直接修改 React state。
 - 用户的原生 New API、账户/角色/quota/计费、渠道和模型服务由外部部署维护；本工作区的 `sparkai-extension` 只拥有 Pro License、兑换码管理和 Cloudflare-safe 图片任务包装。
 
-- 发布项目/GitHub Release 展示名已记录为 `SparkAI-WorkSpace`；应用内展示名仍由代码 `package.json.productName` 所有，为 `SparkAI WorkSpace`。`naimage-studio`、`org.sparkai.naimage`、`SparkAIWorkSpace`、`naimage-*` 更新协议和用户数据目录是升级兼容标识，不因发布展示名变化而改写。
+- 发布项目、GitHub 仓库 `naMeaning/Sparkvas`、GitHub Release 与应用内展示名统一为 `Sparkvas`；应用展示名由代码 `package.json.productName` 所有。`naimage-studio`、`org.sparkai.naimage`、`nsis.guid`、`naimage-*` 更新协议和用户数据目录是升级兼容标识，不因品牌变化而改写。
 
 桌面端不是服务端权威来源。身份、角色、余额、模型可用性、计费和使用日志以远端 New API 返回为准；项目画布、项目素材、对话和 FastMemory 以本地项目及应用数据为准。
 
-产品层把 Agent 定义为“Codex/Claude Code 式通用 Agent Runtime + SparkAI WorkSpace 视觉创作 Agent”。前者拥有目标分解、工具循环、模型协议、上下文 checkpoint、Skills/CLI 和任务恢复；后者拥有画布语义、TaskScope、图片容器、Image Gen、素材归属和绘画经验。它是能力与协议的组合，不是把 Codex 产品或源码直接嵌入应用。
+产品层把 Agent 定义为“Codex/Claude Code 式通用 Agent Runtime + Sparkvas 视觉创作 Agent”。前者拥有目标分解、工具循环、模型协议、上下文 checkpoint、Skills/CLI 和任务恢复；后者拥有画布语义、TaskScope、图片容器、Image Gen、素材归属和绘画经验。它是能力与协议的组合，不是把 Codex 产品或源码直接嵌入应用。
 
 ## 3. 进程拓扑
 
@@ -623,7 +623,7 @@ Graph CLI 与 GUI 共用生产画布关系实现，不维护第二套图模型�
 
 ### 4.6 Agent 上下文与 checkpoint
 
-`SparkAI WorkSpace Agent = Codex 式通用 Agent Runtime + 视觉创作领域 Agent`。通用部分拥有长上下文、模型协议历史、工具循环和 checkpoint；视觉领域部分拥有画布快照、TaskScope SOURCE/REFERENCE、图片容器、Image Gen 与 FastMemory 绘画经验。
+`Sparkvas Agent = Codex 式通用 Agent Runtime + 视觉创作领域 Agent`。通用部分拥有长上下文、模型协议历史、工具循环和 checkpoint；视觉领域部分拥有画布快照、TaskScope SOURCE/REFERENCE、图片容器、Image Gen 与 FastMemory 绘画经验。
 
 ```text
 settings + agentModel
@@ -830,7 +830,7 @@ Renderer UpdaterBridge
   → 健康标记与失败回滚
 ```
 
-版本来自 `package.json.version`，restart 兼容标识来自 `naimageUpdateCompatibility`。签名规范化由 `update-release.cjs` 与打包公钥共同约束。客户端在检查、验证码与下载授权中都显式声明 `product: naimage-studio` 和 `X-Naimage-Desktop-Product`；发布链只签发和校验 `naimage-studio` 产品身份的 manifest 与制品。对外发布项目/GitHub Release 的展示标题使用 `SparkAI-WorkSpace v<version>`，但不能把该标题写入更新 product 或兼容 ABI。更新服务默认由 `https://sparkapi.org` 提供，GitHub 私有仓库的 PAT/Actions 私钥只能留在服务端或发布工作流，不能进入安装包。
+版本来自 `package.json.version`，restart 兼容标识来自 `naimageUpdateCompatibility`。签名规范化由 `update-release.cjs` 与打包公钥共同约束。客户端在检查、验证码与下载授权中都显式声明 `product: naimage-studio` 和 `X-Naimage-Desktop-Product`；发布链只签发和校验 `naimage-studio` 产品身份的 manifest 与制品。对外发布项目/GitHub Release 的展示标题使用 `Sparkvas v<version>`，但不能把该标题写入更新 product 或兼容 ABI。更新服务默认由 `https://sparkapi.org` 提供，GitHub 私有仓库的 PAT/Actions 私钥只能留在服务端或发布工作流，不能进入安装包。
 
 品牌迁移首版为 `1.0.5`，`naimageUpdateMinimumVersion` 也固定为 `1.0.5`。当前 `naimage` 1.0.4 客户端即使 compatibility 相同也必须走完整 installer，不能只替换 ASAR；更名前客户端不再拥有网络别名，需手工安装当前版本。
 
@@ -859,7 +859,7 @@ Renderer UpdaterBridge
 | `desktop/glass-background-service.cjs` | 原生选择后的有界读取、最长边 3840 px 单帧 WebP 转码、SHA-256 内容寻址、严格 ID 加载与 30 天保留式 GC | Renderer/CSS 状态、原始路径公开、任意路径读取、即时删除或扫描删除未知文件 | `createGlassBackgroundService`, `glass-bg-`, `GLASS_BACKGROUND_RETENTION_MS` | `test:glass-background`, `test:settings-persistence`, `test:ipc-registration` |
 | `runtime/glass-theme-presets.json`, `runtime/glass-theme-settings.cjs`, `public/glass-theme-bootstrap.js` | 九主题/三材质/纯色参数/强调色/范围 registry、Electron 归一化与原生窗口底色、React 前安全首帧投影 | React/画布状态、凭据或项目数据；bootstrap 不得信任 snapshot 内任意变量，启动期 registry 镜像不得静默漂移 | `naimage-glass-theme-registry`, `normalizeGlassThemeSettings`, `nativeWindowBackgroundColor`, `bootstrapNaimageGlassAppearance` | `test:glass-theme`, `test:settings-persistence`, `test:agent-window`, `test:ipc-registration`, `test:lifecycle`, `test:bundle` |
 | `runtime/workspace-domains.json`, `runtime/workspace-domain.cjs`, `src/workspace-domain.ts` | 四领域 ID/标题/说明/图标/插件归属/简短 Prompt/工具名注册表及 TS/CJS 归一化 | 项目状态、React UI、插件安装、模型调用、领域专属业务或平行 Runtime | `WORKSPACE_DOMAIN_IDS`, `workspaceDomainDefinitions`, `normalizeWorkspaceDomain`, `workspaceDomainPrompt`, `workspaceDomainOwnsPlugin` | `test:workspace-domain`, `test:plugin-system`, `test:automation-service`, `typecheck` |
-| `runtime/access-variant.cjs`, `src/access-policy.ts`, `vite.config.ts`, `scripts/release/{build-access-variants,build-windows,create-update-release,windows-release-orchestrator}.mjs` | 双接入/仅 SparkAPI 构建策略、产物清单、Renderer 常量、Main 设置强制、公开安装包命名与双安装包编排；公开制品只使用 `SparkAI-WorkSpace-Unrestricted-*` / `SparkAI-WorkSpace-SparkAPI-*`，electron-builder 的 `naimage-Core-*` 仅为嵌入品牌壳的内部临时包；开发 `--package` 默认跳过 Bundle，显式 `--enforce-bundle` 才执行 | 远端兑换码、账号计费、上游 Key、运行时可修改的生产开关、把内部 `naimage` 兼容名重新暴露为公开 Setup，或正式发布门禁豁免 | `SPARKAI_ACCOUNT_ONLY`, `SPARKAI_ACCESS_VARIANT`, `sparkai-access-policy.json`, `applyAccessPolicyToSettings`, `windowsInstallerArtifactName`, `windowsCoreInstallerArtifactName`, `windowsLegacyInstallerArtifactName`（仅清理/历史兼容） | `test:access-variant`, `test:update`, `test:release-orchestrator`, `typecheck`, `build:unrestricted`, `build:sparkapi`, `package:win:variants` |
+| `runtime/access-variant.cjs`, `src/access-policy.ts`, `vite.config.ts`, `scripts/release/{build-access-variants,build-windows,create-update-release,windows-release-orchestrator}.mjs` | 双接入/仅 SparkAPI 构建策略、产物清单、Renderer 常量、Main 设置强制、公开安装包命名与双安装包编排；公开制品只使用 `Sparkvas-Unrestricted-*` / `Sparkvas-SparkAPI-*`，electron-builder 的 `naimage-Core-*` 仅为嵌入品牌壳的内部临时包；开发 `--package` 默认跳过 Bundle，显式 `--enforce-bundle` 才执行 | 远端兑换码、账号计费、上游 Key、运行时可修改的生产开关、把内部 `naimage` 兼容名重新暴露为公开 Setup，或正式发布门禁豁免 | `SPARKAI_ACCOUNT_ONLY`, `SPARKAI_ACCESS_VARIANT`, `sparkai-access-policy.json`, `applyAccessPolicyToSettings`, `windowsInstallerArtifactName`, `windowsCoreInstallerArtifactName`, `windowsLegacyInstallerArtifactName`（仅清理/历史兼容） | `test:access-variant`, `test:update`, `test:release-orchestrator`, `typecheck`, `build:unrestricted`, `build:sparkapi`, `package:win:variants` |
 | `plugins/social-content-schema.json`, `runtime/social-content-plan.cjs` | 社媒平台/类型/默认值/上限、计划与成果元数据归一化、稳定 workflow/hash、结构化写回及 Agent 执行 Prompt | React UI、图片/视频请求、项目 IO 或第二套社媒数据库 | `normalizeSocialContentPlan`, `socialContentWriteback`, `socialRequirementPrompt`, `normalizeSocialContentMetadata` | `test:social-content`, `test:plugin-system`, `test:video-node` |
 | `plugins/scientific-figure-schema.json`, `runtime/scientific-figure-plan.cjs`, `desktop/scientific-runner-service.cjs`, `desktop/ipc/scientific-ipc.cjs` | 科研计划 schema/归一化、受管表格数据、项目 journal、受信任 Python/R 单后端执行、超时/取消、输出复核与原生导出授权 | 任意用户脚本、依赖安装、联网、研究结论推断、Renderer 画布 mutation 或绝对受限路径公开 | `normalizeScientificFigurePlan`, `createScientificRunnerService`, `registerScientificIpc`, `research.figure.*` | `test:scientific-runner`, `test:automation-service`, `test:ipc-registration`, `typecheck` |
 | `desktop/project-save-coordinator.cjs` | 按项目串行保存、revision 规范化、旧写入拒绝 | session 清洗、路径选择、磁盘格式 | `createProjectSaveCoordinator`, `normalizeSessionRevision`, `enqueue` | `test:project-save-coordinator`, `test:project-io` |
@@ -1106,7 +1106,7 @@ Goal TaskScope 是更严格的 v1 子合同：`origin=goal`、`target=all-image-
 
 ### 6.5 远端服务
 
-账号模式使用 `accountBaseUrl=https://sparkapi.org` 和 `updateBaseUrl=https://sparkapi.org`；模型 Base URL 由账户地址规范化为 `https://sparkapi.org/v1`。`relayBaseUrl` 仅作为旧设置/后续独立服务保留，当前账号模型请求不再依赖 Session Relay。自定义模式使用独立的 `agentBaseUrl/agentApiKey` 与 `imageBaseUrl/imageApiKey`；当前 UI 用同一组输入初始化 Agent/生图地址和 Key，底层字段仍保持分离，以支持后续拆成不同渠道。`networkProxyUrl` 是可选的应用级 HTTP(S) 代理；留空使用 Node 原生 HTTP，填写如 `http://127.0.0.1:7897` 时只有 SparkAI WorkSpace 服务请求通过 Windows curl 代理，不修改环境、Git 或系统全局配置。读取设置时，旧 `https://image.aieyra.cn`（含尾部斜杠和大小写变体）会强制迁移为 SparkAPI 更新地址；其他合法自定义更新地址仍可保留。若服务端尚未部署桌面更新扩展，客户端会把更新错误显示为不可用，不会把 GitHub 私有仓库密钥打包进客户端。旧 `serverUrl` 仅在读取时迁移到账户地址，不再写回；账户地址变化必须清空 session cookie、user id 和所选 token 元数据，并清除完整 Key 内存缓存。
+账号模式使用 `accountBaseUrl=https://sparkapi.org` 和 `updateBaseUrl=https://sparkapi.org`；模型 Base URL 由账户地址规范化为 `https://sparkapi.org/v1`。`relayBaseUrl` 仅作为旧设置/后续独立服务保留，当前账号模型请求不再依赖 Session Relay。自定义模式使用独立的 `agentBaseUrl/agentApiKey` 与 `imageBaseUrl/imageApiKey`；当前 UI 用同一组输入初始化 Agent/生图地址和 Key，底层字段仍保持分离，以支持后续拆成不同渠道。`networkProxyUrl` 是可选的应用级 HTTP(S) 代理；留空使用 Node 原生 HTTP，填写如 `http://127.0.0.1:7897` 时只有 Sparkvas 服务请求通过 Windows curl 代理，不修改环境、Git 或系统全局配置。读取设置时，旧 `https://image.aieyra.cn`（含尾部斜杠和大小写变体）会强制迁移为 SparkAPI 更新地址；其他合法自定义更新地址仍可保留。若服务端尚未部署桌面更新扩展，客户端会把更新错误显示为不可用，不会把 GitHub 私有仓库密钥打包进客户端。旧 `serverUrl` 仅在读取时迁移到账户地址，不再写回；账户地址变化必须清空 session cookie、user id 和所选 token 元数据，并清除完整 Key 内存缓存。
 
 账户管理认证使用 session cookie 与 `New-Api-User`；标准模型接口认证使用所选 token 的 `Authorization: Bearer <key>`。正式登出尽力调用账户站 `/api/user/logout`，无论远端结果如何都必须清理本地认证、所选 token 元数据和完整 Key 内存缓存。账户密钥额度保留原始 quota，`desktop/account-token-quota.cjs` 使用公开状态中的 `quota_per_unit` 得到 R（`1 R = 1 USD`），再使用 `usd_exchange_rate` 得到人民币分值；`price` 是充值价格倍率，禁止参与余额换算。显式刷新时并行读取状态与密钥，缓存读取不联网。主要契约：
 
@@ -1178,7 +1178,7 @@ Goal TaskScope 是更严格的 v1 子合同：`origin=goal`、`target=all-image-
 | 项目保存/session | `main.tsx`, `desktop/ipc/config-ipc.cjs`, `desktop/project-save-coordinator.cjs`, `desktop/project-session-{merge,normalizer}.cjs` | session v5、manifest、revision、writer baseline/sequence/checkpoint、字段事件、delete/restore barrier、节点 ID 重映射、迁移、原子写入；生成资产以 `runId + normalized managed locator` 幂等，首次持久化 occurrence/asset/display identity 保持稳定；普通导入仍按 occurrence 区分。旧 Session 只收敛可证明为同一生成文件的重复项，并同步 assets/outputs/collection/progress/bindings，保留失败槽位 | `test:node-mutation-journal`, `test:project-save-coordinator`, `test:project-session-merge`, `test:project-session-dual-renderer`, `test:project-io`, `test:image-container` |
 | 图片导入/缩略图 | `image-import.cjs`, `thumbnail-cache.cjs`, `image-thumbnail-worker.cjs`, `electron-main.cjs`, `src/core.ts`, `src/main.tsx` | 资产身份、路径限制、容器；项目私有 WebP 缓存按文件内容哈希和 256/512/1024 三档复用，复制或改 mtime 仍可命中；生图落盘预热 512/1024，协议响应 `Cache-Control: immutable`。Main 最多保留 2 个常驻 Sharp 子进程并用 `requestId` 串行派发每个槽位，默认保留 2000 个文件/1 GiB；画布中长边大于 1024 的普通单图使用 1024 缩略图，多图按实际足迹使用 512/1024 桶，查看器主图始终读取原图。性能诊断必须同时报告 `workerStarts/workerJobs/workerReuses/workerFailures`、冷生成、缓存命中与 Renderer Long Task | `test:image-import`, `test:thumbnail-cache`, `aidebug:performance`, `aidebug:performance:audit:test`, AIDebug import |
 | 抠图/alpha/分层 | `layer-alpha-normalization.ts`, `core.ts`, matting/background/layer modules | 尺寸、透明度、mask replay、PSD | alpha、mask、matting、chroma-key、PSD tests |
-| 更新/安装器 | main/update/release scripts/build/tools | 独立 `sparkai-extension` 不参与桌面更新；桌面 manifest、签名密钥和回滚仍由发布服务维护；公开 Setup 名称由接入策略统一生成，主程序为 `SparkAIWorkSpace.exe`；App ID / 数据目录保持升级兼容；安装/卸载器灰白透明玻璃视觉与品牌文案；真实安装成功后完成反馈自动关闭，错误/取消与截图模式保持独立 | access-variant、update、release-orchestrator、installer UI smoke（含 completion auto-close probe）、installer smoke、update E2E |
+| 更新/安装器 | main/update/release scripts/build/tools | 独立 `sparkai-extension` 不参与桌面更新；桌面 manifest、签名密钥和回滚仍由发布服务维护；公开 Setup 名称由接入策略统一生成，主程序为 `Sparkvas.exe`；App ID / 数据目录保持升级兼容；安装/卸载器灰白透明玻璃视觉与品牌文案；真实安装成功后完成反馈自动关闭，错误/取消与截图模式保持独立 | access-variant、update、release-orchestrator、installer UI smoke（含 completion auto-close probe）、installer smoke、update E2E |
 | Bundle 分层策略或异步边界 | `scripts/production-bundle-policy.cjs`, `scripts/production-bundle-selftest.cjs`, Vite imports/chunks | initial/plugin/CSS hard gate、core async/core/dist advisory、AIDebug marker 与插件初始图结构门禁；优先复用和自然异步，不为数字引入高风险重构或复杂拆分 | `test:bundle-policy`；只有直接影响 Bundle/chunk 边界或正式发布时再运行 `build` + `test:bundle` |
 | 模块移动/拆分 | 原模块与新模块 | public re-export、打包 files、worker/ASAR 路径、本文 | `typecheck`, `build`, `test:bundle` + 对应专项 |
 
@@ -1398,6 +1398,7 @@ Project Graph 插件批次后的历史证据为：initial JS 646,764 B、async J
 
 | 日期 | 桌面版本 | 同步内容 |
 | --- | --- | --- |
+| 2026-12-02 | 1.0.9 | v115：品牌与 Windows 安装身份迁移到 `Sparkvas`（ADR 0002 方案 A）。可执行文件 `Sparkvas.exe`、安装包 `Sparkvas-Unrestricted-Setup-<version>-x64.exe` / `Sparkvas-SparkAPI-Setup-<version>-x64.exe`、品牌壳 `Sparkvas Installer.exe` / `Sparkvas Uninstaller.exe` / `Sparkvas-uninstaller.exe`、快捷方式 `Sparkvas.lnk`；安装时清理旧 `SparkAIWorkSpace*` / `naimage*` 主程序、卸载器与快捷方式。保留 `appId=org.sparkai.naimage`、`nsis.guid`、`%APPDATA%\naimage`、`.naimage`、`naimage-studio` 更新 product、`naimage-Restart-Update-*`、`naimage-control`、`sparkai.*` 与 `SPARKAI_*` 访问策略。GitHub 仓库改为 `naMeaning/Sparkvas`。实际验证、EXE 身份与安装结果见 [PROGRESS](../PROGRESS.md)。 |
 | 2026-10-20 | 1.0.9-dev | v114：新增项目知识唯一 Main owner、有界冻结合同/完整 session task contexts、原 catalog 只读投影、本地可重建成果检索、显式绑定与 run-control source/reference 锁、原 requirement-library v2 便携模板及两窗口共享投影；IPC 164 handlers/161 preload/3 internal。owner、索引、模板、Runtime本地HTTP与IPC证据及未完成边界见第三期验证记录；制品/安装/Git动态身份只读 Progress，不将历史包计为本期交付。 |
 | 2026-10-13 | 1.0.9-dev | v100：根/桌面 AGENTS 与 Harness 明确新会话先恢复当前任务、进度快照和实际证据；动态制品/门禁/未验证项集中到 [PROGRESS 顶部](../PROGRESS.md)。渠道发现、画布交互和共享弹窗/抽屉 resize 的 owner 保留；当前 IPC 导航同步为 150 handlers / 147 preload / 3 internal。历史 checkpoint 和已发布冻结版本与后续同名开发 EXE 分开识别；本次仅文档核验，未重建、调用真实模型或发布。 |
 | 2026-10-11 | 1.0.9-dev | 配置模型弹窗打开即使用共享缓存，已配置的 NewAPI/Sub2API/OpenAI-compatible `/v1/models` 目录自动进入选择列表；新增不落盘的单渠道读取表单，复用 15 分钟缓存，支持用途筛选/显示全部返回模型，并只给明确勾选模型绑定该渠道。项目 Agent 图片配置的显式刷新继续强制读取新目录。`test:settings-lazy-load`、`test:ipc-registration`、`typecheck`、production build 和本地 loopback 模型发现 UI 专项通过；专项实际 1 次本地 `/v1/models` 请求、第二次缓存命中、0 真实生图/视频请求。真实 NewAPI 目录和真实生成未验证。 |

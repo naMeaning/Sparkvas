@@ -13,12 +13,12 @@
     <DebugType>none</DebugType>
     <DebugSymbols>false</DebugSymbols>
     <ApplicationIcon>../../../assets/windows/naimage.ico</ApplicationIcon>
-    <AssemblyName>SparkAI WorkSpace Installer</AssemblyName>
+    <AssemblyName>Sparkvas Installer</AssemblyName>
     <RootNamespace>Naimage.WindowsInstaller</RootNamespace>
-    <Title>SparkAI WorkSpace Setup</Title>
+    <Title>Sparkvas Setup</Title>
     <Company>namean</Company>
-    <Product>SparkAI WorkSpace</Product>
-    <Description>SparkAI WorkSpace 透明玻璃安装程序</Description>
+    <Product>Sparkvas</Product>
+    <Description>Sparkvas 透明玻璃安装程序</Description>
     <Copyright>Copyright © 2026 namean</Copyright>
     <NeutralLanguage>zh-CN</NeutralLanguage>
     <Version Condition="'$(ProductVersion)' != ''">$(ProductVersion)</Version>

@@ -250,7 +250,7 @@ function createManagedArtifactStoreInternal(options = {}) {
     assertOwnership();
     if (controller.signal.aborted) throw fail("MANAGED_ARTIFACT_PAUSED", "制品下载已暂停。");
     options.assertNetworkAllowed?.();
-    const headers = { accept: "application/octet-stream", "accept-encoding": "identity", "user-agent": "SparkAI-WorkSpace-Managed-Artifact/1" };
+    const headers = { accept: "application/octet-stream", "accept-encoding": "identity", "user-agent": "Sparkvas-Managed-Artifact/1" };
     if (offset) { headers.range = `bytes=${offset}-`; headers["if-range"] = journal.etag; }
     journal.status = "downloading"; journal.downloadedBytes = offset; journal.lastErrorCode = null; saveJournal(journal);
     await new Promise((resolve, reject) => {

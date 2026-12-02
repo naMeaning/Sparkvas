@@ -24,7 +24,7 @@ const installer = resolve(
 );
 const uninstaller = resolve(
   uninstallerArg?.split("=").slice(1).join("=") ||
-  join(projectRoot, ".release-tools", "brand-uninstaller", "SparkAI WorkSpace Uninstaller.exe")
+  join(projectRoot, ".release-tools", "brand-uninstaller", "Sparkvas Uninstaller.exe")
 );
 const stamp = new Date().toISOString().replace(/[:.]/g, "-");
 const outputDir = join(projectRoot, ".diagnostics", "release", `branded-installer-ui-${stamp}`);

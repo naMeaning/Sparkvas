@@ -112,20 +112,20 @@ try {
   const hashes = new Map([...fixtures.keys()].map((path) => [path, hash(path)]));
 
   await run("upgrade with full installer", targetInstaller, ["/S", `/D=${migrationDir}`]);
-  const newExe = join(installDir, "SparkAIWorkSpace.exe");
+  const newExe = join(installDir, "Sparkvas.exe");
   assert.ok(existsSync(newExe), "Current executable missing after upgrade");
   assert.ok(!existsSync(migrationDir) || readdirSync(migrationDir).length === 0, "Upgrade must keep the registered install directory");
   report.currentInstalled = exeMetadata(newExe);
   assert.equal(report.currentInstalled.version.replace(/\.0$/, ""), metadata.version);
   report.registrationAfter = registration();
   assert.equal(resolve(report.registrationAfter.location).toLowerCase(), installDir.toLowerCase());
-  assert.ok(report.registrationAfter.uninstall.toLowerCase().includes("sparkaiworkspace-uninstaller.exe"));
+  assert.ok(report.registrationAfter.uninstall.toLowerCase().includes("sparkvas-uninstaller.exe"));
   assert.equal(hash(join(installDir, "resources/app.asar")), hash(join(projectRoot, "release/win-unpacked/resources/app.asar")), "Installed application differs from the current candidate");
   for (const [path, before] of hashes) assert.equal(hash(path), before, "Upgrade altered preserved data");
   report.preservedFiles = [...hashes.keys()].map((path) => relative(runDir, path));
   report.installedAsarMatched = true;
   await run("upgraded runtime smoke", process.execPath, [join(projectRoot, "scripts/release/packaged-smoke.mjs"), `--exe=${newExe}`]);
-  await run("uninstall upgraded app", join(installDir, "SparkAIWorkSpace-uninstaller.exe"), ["/S"]);
+  await run("uninstall upgraded app", join(installDir, "Sparkvas-uninstaller.exe"), ["/S"]);
   await waitRemoved(newExe);
   installed = false;
   assert.equal(registration(), null, "Uninstall registry remained after cleanup");
@@ -135,7 +135,7 @@ try {
   report.failure = String(error?.message || error);
 } finally {
   if (installed) {
-    const candidates = ["SparkAIWorkSpace-uninstaller.exe", "naimage-uninstaller.exe"];
+    const candidates = ["Sparkvas-uninstaller.exe", "SparkAIWorkSpace-uninstaller.exe", "naimage-uninstaller.exe"];
     const uninstaller = candidates.map((name) => join(installDir, name)).find(existsSync);
     if (uninstaller) {
       try { await run("cleanup failed fixture", uninstaller, ["/S"]); }

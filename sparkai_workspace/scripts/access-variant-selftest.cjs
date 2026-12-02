@@ -33,8 +33,8 @@ assert.throws(() => buildAccessPolicy({ SPARKAI_ACCESS_VARIANT: "typo-would-be-u
 assert.equal(parseAccessPolicy(accessPolicyForVariant(ACCESS_VARIANT_DUAL))?.variant, ACCESS_VARIANT_DUAL);
 assert.equal(parseAccessPolicy({ ...accessPolicyForVariant(ACCESS_VARIANT_DUAL), customApiAccess: false }), null);
 assert.equal(WINDOWS_INSTALLER_ARCH, "x64");
-assert.equal(windowsInstallerArtifactName("1.2.3", ACCESS_VARIANT_DUAL), "SparkAI-WorkSpace-Unrestricted-Setup-1.2.3-x64.exe");
-assert.equal(windowsInstallerArtifactName("1.2.3", ACCESS_VARIANT_SPARKAPI), "SparkAI-WorkSpace-SparkAPI-Setup-1.2.3-x64.exe");
+assert.equal(windowsInstallerArtifactName("1.2.3", ACCESS_VARIANT_DUAL), "Sparkvas-Unrestricted-Setup-1.2.3-x64.exe");
+assert.equal(windowsInstallerArtifactName("1.2.3", ACCESS_VARIANT_SPARKAPI), "Sparkvas-SparkAPI-Setup-1.2.3-x64.exe");
 assert.equal(windowsCoreInstallerArtifactName("1.2.3"), "naimage-Core-1.2.3-x64.exe");
 assert.equal(windowsLegacyInstallerArtifactName("1.2.3"), "naimage-Setup-1.2.3-x64.exe");
 assert.throws(() => windowsInstallerArtifactName("../unsafe", ACCESS_VARIANT_DUAL), /Invalid Windows installer version/);
@@ -164,9 +164,9 @@ Promise.resolve(handlers.get("naimage:server:configure-custom")({}, {
   assert.match(windowsBuildSource, /join\(workspaceRoot, "\.tools"\)/, "Windows packaging must prefer the portable workspace tool root");
   assert.match(windowsBuildSource, /join\(toolRoot, "dotnet"/, "Windows packaging must prefer the portable .tools/dotnet SDK");
   assert.match(windowsBuildSource, /DOTNET_MULTILEVEL_LOOKUP/, "Windows packaging must disable mixed system/.NET SDK lookup");
-  assert.match(installerProjectSource, /<AssemblyName>SparkAI WorkSpace Installer<\/AssemblyName>/);
-  assert.match(uninstallerProjectSource, /<AssemblyName>SparkAI WorkSpace Uninstaller<\/AssemblyName>/);
-  assert.equal(packageMetadata.build.executableName, "SparkAIWorkSpace");
+  assert.match(installerProjectSource, /<AssemblyName>Sparkvas Installer<\/AssemblyName>/);
+  assert.match(uninstallerProjectSource, /<AssemblyName>Sparkvas Uninstaller<\/AssemblyName>/);
+  assert.equal(packageMetadata.build.executableName, "Sparkvas");
   assert.equal(packageMetadata.build.win.artifactName, "naimage-Core-${version}-${arch}.${ext}");
   for (const documentationPath of ["README.md", path.join("docs", "INSTALLATION.md"), path.join("docs", "BRANDED_INSTALLER_ARCHITECTURE.md")]) {
     assert.doesNotMatch(readFileSync(path.join(root, documentationPath), "utf8"), /naimage-Setup-<version>|release\/naimage-Setup/);

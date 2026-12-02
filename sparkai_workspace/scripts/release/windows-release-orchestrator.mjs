@@ -42,7 +42,7 @@ const defaultBaselineRoot = join(
   "win-unpacked"
 );
 const defaultLegacyBaselineExe = join(defaultBaselineRoot, "iiimage Studio.exe");
-const defaultCanonicalBaselineExe = join(defaultBaselineRoot, "SparkAIWorkSpace.exe");
+const defaultCanonicalBaselineExe = join(defaultBaselineRoot, "Sparkvas.exe");
 const defaultBaselineExe = version === "1.0.5" || existsSync(defaultLegacyBaselineExe)
   ? defaultLegacyBaselineExe
   : defaultCanonicalBaselineExe;
@@ -50,10 +50,10 @@ const defaultSettingsPath = join(projectRoot, "config", "app-settings.json");
 const { canonicalDesktopRelease } = require(join(projectRoot, "update-release.cjs"));
 const { ACCESS_VARIANT_DUAL, windowsInstallerArtifactName } = require(join(projectRoot, "runtime", "access-variant.cjs"));
 const canonicalDesktopReleaseProduct = "naimage-studio";
-// The public installer is the branded SparkAI WorkSpace wrapper.  The legacy
+// The public installer is the branded Sparkvas wrapper.  The legacy
 // naimage identifiers remain compatibility values for the app/update protocol,
 // but they are not the Windows file metadata of the wrapper itself.
-const brandedInstallerProductName = "SparkAI WorkSpace";
+const brandedInstallerProductName = "Sparkvas";
 const brandedInstallerCompanyName = "namean";
 let activeReleaseChild = null;
 

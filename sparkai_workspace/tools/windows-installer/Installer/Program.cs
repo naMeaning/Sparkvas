@@ -185,7 +185,7 @@ internal static class InstallerAccessibilityProbe
             var productVersion = versionInfo.ProductVersion ?? "";
             var metadataClean = !string.IsNullOrWhiteSpace(productVersion) &&
                                 !productVersion.Contains("+") &&
-                                string.Equals(versionInfo.ProductName, "SparkAI WorkSpace", StringComparison.Ordinal) &&
+                                string.Equals(versionInfo.ProductName, "Sparkvas", StringComparison.Ordinal) &&
                                 string.Equals(versionInfo.CompanyName, "namean", StringComparison.Ordinal);
             window.Close();
             var ok = toggle.Focusable && toggle.IsTabStop && provider is not null && before && !after &&
@@ -254,7 +254,7 @@ internal sealed class InstallArguments
     internal static readonly string DefaultInstallDirectory = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
         "Programs",
-        "SparkAI WorkSpace");
+        "Sparkvas");
 
     internal static bool IsSilent(string[] args) => args.Any(argument =>
         string.Equals(argument, "/S", StringComparison.OrdinalIgnoreCase) ||
@@ -553,10 +553,11 @@ internal static class ShortcutState
     internal static bool StartMenuExists() => StartMenuPaths().Any(File.Exists);
 
     internal static IEnumerable<string> DesktopPaths() =>
-        DesktopPathsForName("SparkAI WorkSpace.lnk").Concat(LegacyDesktopPaths());
+        DesktopPathsForName("Sparkvas.lnk").Concat(LegacyDesktopPaths());
 
     internal static IEnumerable<string> LegacyDesktopPaths() =>
-        DesktopPathsForName("naimage.lnk")
+        DesktopPathsForName("SparkAI WorkSpace.lnk")
+            .Concat(DesktopPathsForName("naimage.lnk"))
             .Concat(DesktopPathsForName("Naimage.lnk"))
             .Concat(DesktopPathsForName("iiimage Studio.lnk"));
 
@@ -570,10 +571,11 @@ internal static class ShortcutState
     }
 
     internal static IEnumerable<string> StartMenuPaths() =>
-        StartMenuPathsForName("SparkAI WorkSpace", "SparkAI WorkSpace.lnk").Concat(LegacyStartMenuPaths());
+        StartMenuPathsForName("Sparkvas", "Sparkvas.lnk").Concat(LegacyStartMenuPaths());
 
     internal static IEnumerable<string> LegacyStartMenuPaths() =>
-        StartMenuPathsForName("naimage", "naimage.lnk")
+        StartMenuPathsForName("SparkAI WorkSpace", "SparkAI WorkSpace.lnk")
+            .Concat(StartMenuPathsForName("naimage", "naimage.lnk"))
             .Concat(StartMenuPathsForName("Naimage", "Naimage.lnk"))
             .Concat(StartMenuPathsForName("iiimage Studio", "iiimage Studio.lnk"));
 
@@ -633,7 +635,7 @@ internal static class InstallerEngine
             log.AppendLine($"[{DateTimeOffset.Now:O}] another install or uninstall operation is active");
             await WriteAllTextAsync(logPath, log.ToString());
             return new InstallResult(1618, false, false,
-                "另一个 SparkAI WorkSpace 安装、更新或卸载操作正在进行，请等待其完成后重试。", logPath);
+                "另一个 Sparkvas 安装、更新或卸载操作正在进行，请等待其完成后重试。", logPath);
         }
         var existing = ExistingInstallation.Find();
         var wasFreshInstall = existing is null;
@@ -657,7 +659,7 @@ internal static class InstallerEngine
                 InstallerVersionPolicy.IsDowngrade(existing.Version, candidateVersion))
             {
                 throw new InvalidOperationException(
-                    $"这台电脑已安装较新的 SparkAI WorkSpace {existing.Version}。为保护项目兼容性，不能使用 {candidateVersion} 覆盖降级；请下载最新安装包。" );
+                    $"这台电脑已安装较新的 Sparkvas {existing.Version}。为保护项目兼容性，不能使用 {candidateVersion} 覆盖降级；请下载最新安装包。" );
             }
             if (PathAccess.RequiresElevation(installDirectory))
                 throw new InvalidOperationException("当前版本仅支持安装到当前用户可写目录。请选择默认位置或其他个人文件夹。");
@@ -677,7 +679,7 @@ internal static class InstallerEngine
 
             cancellationToken.ThrowIfCancellationRequested();
             progress?.Report(new InstallProgress(20, existing is null ? "部署应用" : "安全更新", existing is null
-                ? "正在安装 SparkAI WorkSpace 核心文件"
+                ? "正在安装 Sparkvas 核心文件"
                 : $"正在从 {existing.Version} 更新并保留项目与设置"));
 
             var simulatedPercent = 23;
@@ -708,15 +710,38 @@ internal static class InstallerEngine
             if (coreExitCode != 0) throw new InvalidOperationException($"安装内核返回错误代码 {coreExitCode}。");
 
             var installedExe = BrandIdentity.FindExecutable(installDirectory)
-                ?? throw new InvalidOperationException("安装完成后未找到 SparkAIWorkSpace.exe。");
-            var legacyExecutable = Path.Combine(installDirectory, BrandIdentity.LegacyExecutableFileName);
-            if (!string.Equals(installedExe, legacyExecutable, StringComparison.OrdinalIgnoreCase) && File.Exists(legacyExecutable))
+                ?? throw new InvalidOperationException("安装完成后未找到 Sparkvas.exe。");
+            foreach (var legacyName in BrandIdentity.LegacyExecutableFileNames)
             {
-                try { File.Delete(legacyExecutable); }
-                catch { /* Old naimage.exe can remain until the next reboot if it is locked. */ }
+                var legacyExecutable = Path.Combine(installDirectory, legacyName);
+                if (!string.Equals(installedExe, legacyExecutable, StringComparison.OrdinalIgnoreCase) && File.Exists(legacyExecutable))
+                {
+                    try { File.Delete(legacyExecutable); }
+                    catch { /* Old executable can remain until the next reboot if it is locked. */ }
+                }
+            }
+            var installedUninstaller = BrandIdentity.FindBrandedUninstaller(installDirectory);
+            foreach (var legacyName in BrandIdentity.LegacyUninstallerFileNames)
+            {
+                var legacyUninstaller = Path.Combine(installDirectory, legacyName);
+                if (!string.Equals(installedUninstaller, legacyUninstaller, StringComparison.OrdinalIgnoreCase) && File.Exists(legacyUninstaller))
+                {
+                    try { File.Delete(legacyUninstaller); }
+                    catch { /* Old uninstaller can remain until the next reboot if it is locked. */ }
+                }
+            }
+            var installedCoreUninstaller = BrandIdentity.FindCoreUninstaller(installDirectory);
+            foreach (var legacyName in BrandIdentity.LegacyCoreUninstallerFileNames)
+            {
+                var legacyCore = Path.Combine(installDirectory, legacyName);
+                if (!string.Equals(installedCoreUninstaller, legacyCore, StringComparison.OrdinalIgnoreCase) && File.Exists(legacyCore))
+                {
+                    try { File.Delete(legacyCore); }
+                    catch { /* Old core uninstaller can remain until the next reboot if it is locked. */ }
+                }
             }
             ApplyShortcutPreferences(desktopShortcut, startMenuShortcut);
-            progress?.Report(new InstallProgress(100, "安装完成", "SparkAI WorkSpace 已准备就绪"));
+            progress?.Report(new InstallProgress(100, "安装完成", "Sparkvas 已准备就绪"));
             await WriteAllTextAsync(logPath, log.ToString());
 
             if (options.LaunchAfter)
@@ -839,7 +864,7 @@ internal static class InstallerEngine
         foreach (var managedRoot in managedDataRoots.Where(value => !string.IsNullOrWhiteSpace(value)))
         {
             if (IsWithin(directory, managedRoot) || IsWithin(managedRoot, directory))
-                throw new InvalidOperationException("安装目录不能与 SparkAI WorkSpace 的项目、会话、设置或缓存目录重叠。请选择默认位置或其他专用文件夹。");
+                throw new InvalidOperationException("安装目录不能与 Sparkvas 的项目、会话、设置或缓存目录重叠。请选择默认位置或其他专用文件夹。");
         }
     }
 
@@ -893,7 +918,8 @@ internal static class InstallerEngine
         }
         var programs = Environment.GetFolderPath(Environment.SpecialFolder.Programs);
         if (string.IsNullOrWhiteSpace(programs)) return;
-        if (!startMenuShortcut) TryDeleteDirectory(Path.Combine(programs, "SparkAI WorkSpace"));
+        if (!startMenuShortcut) TryDeleteDirectory(Path.Combine(programs, "Sparkvas"));
+        TryDeleteDirectory(Path.Combine(programs, "SparkAI WorkSpace"));
         TryDeleteDirectory(Path.Combine(programs, "naimage"));
         TryDeleteDirectory(Path.Combine(programs, "Naimage"));
         TryDeleteDirectory(Path.Combine(programs, "iiimage Studio"));
@@ -992,7 +1018,7 @@ internal sealed class InstallerWindow : BrandWindow
 
     internal int ResultCode { get; private set; } = 1223;
 
-    internal InstallerWindow(string[] args) : base("SparkAI WorkSpace 安装程序", "SparkAI WorkSpace · " + DisplayVersion())
+    internal InstallerWindow(string[] args) : base("Sparkvas 安装程序", "Sparkvas · " + DisplayVersion())
     {
         _args = args;
         _existing = ExistingInstallation.Find();
@@ -1009,7 +1035,7 @@ internal sealed class InstallerWindow : BrandWindow
         };
         _desktopToggle = new BrandToggle("创建桌面快捷方式", _existing is null || ShortcutState.DesktopExists());
         _startMenuToggle = new BrandToggle("添加到开始菜单", _existing is null || ShortcutState.StartMenuExists());
-        _launchToggle = new BrandToggle("完成后启动 SparkAI WorkSpace", true);
+        _launchToggle = new BrandToggle("完成后启动 Sparkvas", true);
         _progressBar = MakeProgressBar();
         _progressStage = Text("准备安装", 17, BrandPalette.Text, FontWeights.SemiBold);
         _progressDetail = Text("正在检查安装环境", 12, BrandPalette.Muted);
@@ -1081,7 +1107,7 @@ internal sealed class InstallerWindow : BrandWindow
         var releaseNotes = CreateReleaseNotesCard(_existing is null ? 96 : 188);
         releaseNotes.Margin = new Thickness(0, 12, 0, 0);
         stack.Children.Add(releaseNotes);
-        SetPage("WELCOME", _existing is null ? "欢迎使用 SparkAI WorkSpace" : "更新或修复 SparkAI WorkSpace",
+        SetPage("WELCOME", _existing is null ? "欢迎使用 Sparkvas" : "更新或修复 Sparkvas",
             _existing is null
                 ? "面向跨境电商的 AI 套图工作台将在当前用户下安全部署，不会触碰你已有的项目文件。"
                 : "安装器已识别现有版本。继续后将更新程序组件，画布、会话、设置和 FastMemory 保持不变。",
@@ -1203,7 +1229,7 @@ internal sealed class InstallerWindow : BrandWindow
         var note = Text("安装内核在后台静默运行，不会出现旧式 Windows 向导。", 10.5, BrandPalette.Muted);
         note.Margin = new Thickness(0, 12, 0, 0);
         stack.Children.Add(note);
-        SetPage("INSTALLING", _existing is null ? "正在安装 SparkAI WorkSpace" : "正在安全更新 SparkAI WorkSpace",
+        SetPage("INSTALLING", _existing is null ? "正在安装 Sparkvas" : "正在安全更新 Sparkvas",
             "请保持此窗口开启。程序文件完成写入后会自动配置系统入口。", stack);
         BackButton.Visibility = Visibility.Collapsed;
         PrimaryButton.Visibility = Visibility.Collapsed;
@@ -1236,7 +1262,7 @@ internal sealed class InstallerWindow : BrandWindow
         ready.Margin = new Thickness(0, 20, 0, 8);
         stack.Children.Add(ready);
         stack.Children.Add(Text("登录账户后，Agent 会接手图像任务并将成果自动放入画布。", 12.5, BrandPalette.Muted));
-        SetPage("READY", "SparkAI WorkSpace 已准备就绪", "所有程序组件与系统入口均已配置完成。", stack);
+        SetPage("READY", "Sparkvas 已准备就绪", "所有程序组件与系统入口均已配置完成。", stack);
         BackButton.Visibility = Visibility.Collapsed;
         SecondaryButton.Visibility = Visibility.Collapsed;
         PrimaryButton.Visibility = Visibility.Visible;
@@ -1359,7 +1385,7 @@ internal sealed class InstallerWindow : BrandWindow
                 _installing = false;
                 CloseEnabled = true;
                 ShowError(
-                    "安装已经完成，但自动撤销未能完整移除程序。请关闭 SparkAI WorkSpace，并从 Windows“已安装的应用”再次卸载。",
+                    "安装已经完成，但自动撤销未能完整移除程序。请关闭 Sparkvas，并从 Windows“已安装的应用”再次卸载。",
                     Path.Combine(
                         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
                         "naimage",
@@ -1423,7 +1449,7 @@ internal sealed class InstallerWindow : BrandWindow
     private void BrowseFolder()
     {
         if (_existing is not null) return;
-        if (ModernFolderPicker.TryPick(this, "选择 SparkAI WorkSpace 安装位置", _pathBox.Text, out var selectedPath))
+        if (ModernFolderPicker.TryPick(this, "选择 Sparkvas 安装位置", _pathBox.Text, out var selectedPath))
         {
             _pathBox.Text = string.Equals(Path.GetFileName(selectedPath), "naimage", StringComparison.OrdinalIgnoreCase)
                 ? selectedPath
@@ -1461,7 +1487,7 @@ internal sealed class InstallerWindow : BrandWindow
                 noteStack.Children.Add(row);
             }
         }
-        root.Children.Add(MakeScrollArea(noteStack, scrollHeight, $"SparkAI WorkSpace {version} 发布说明"));
+        root.Children.Add(MakeScrollArea(noteStack, scrollHeight, $"Sparkvas {version} 发布说明"));
         return Card(root, new Thickness(14, 12, 14, 12));
     }
 

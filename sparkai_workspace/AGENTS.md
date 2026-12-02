@@ -1,4 +1,4 @@
-# SparkAI WorkSpace 开发约束
+# Sparkvas 开发约束
 
 ## 新会话与续接必读
 
@@ -23,12 +23,12 @@
 
 - 本仓库只维护 Electron 桌面 GUI 和本地 Agent runtime。远端后端位于独立仓库，不要把服务端管理后台复制回来。
 - 当前是傻瓜式单画布 AI 生图工作台，不要恢复“基础模式 / Agent 模式”切换。
-- 产品名称为 SparkAI WorkSpace；`general`、`commerce`、`social`、`research` 只是同一项目、同一画布、同一 Session、同一 Agent Runtime、同一资产与 TaskScope 上的能力投影。切换领域不得重挂画布、清空选择、打断任务、自动联网或产生费用，也不得复制四套平行状态。
+- 产品名称为 Sparkvas；`general`、`commerce`、`social`、`research` 只是同一项目、同一画布、同一 Session、同一 Agent Runtime、同一资产与 TaskScope 上的能力投影。切换领域不得重挂画布、清空选择、打断任务、自动联网或产生费用，也不得复制四套平行状态。
 - 右侧项目 Agent 是唯一控制中心，可折叠为窄侧栏但不能被卸载或替换；画布上的 Agent 核心节点、节点内对话框和手动工作流入口已废弃，不得恢复。
 - 画布主要展示图片成果、视频成果、图片容器及成果关系，只允许一种可执行的非图片原语：需求节点。视频成果节点只负责播放受管媒体和保留来源信息，不执行模型、工作流或图片需求，也不能伪装成图片 SOURCE。需求节点保存用户可复用、可编辑的自然语言图片处理要求，关系必须保持“图片/容器/分层成果 → 需求节点 → 新图片成果”；它不能派生出计划、Prompt 步骤、工具节点、后期节点、子 Agent 或任意工作流节点。图片容器仍是素材整理视图。连接头只调整来源/成果关系，不得因连线动作自动执行任务；需求只可由用户明确保存并执行或右键再次执行。
 - 空白画布右键保留“创建生图工作 / 创建视频工作 / 导入图片 / 导入视频 / 创建图片容器”等直接操作。“创建生图工作”只是精简的手动图片请求表单，提交后直接调用现有图片执行链路并把成果放到右键位置；它不得创建任务节点、Prompt 节点、执行流程或恢复旧工作流编辑器。“创建视频工作”每次只创建一个独立、可恢复的上游任务，结果节点本身仍不可执行；“导入视频”只复制用户授权的本地视频并创建成果节点。
 - 外部拖入的图片或文件夹必须先复制到当前项目管理的图片库，再进入参考图容器或画布图片容器；外部视频必须先复制到当前项目的 `output/video` 受管目录，再创建独立视频成果节点。不得直接保存或修改用户原始路径。画布批量拖入图片默认进入同一图片容器，容器图片可拖出成为独立成果；多个视频保持多个独立成果节点。
-- `image_gen` 是唯一图片执行工具，允许的任务语义为 `generate`、`edit`、`replace`、`variants`、`layers`、`cutout`、`redraw`。主 Agent 可使用与 Codex 对齐的 `shell_command`、`view_image`、Responses 原生 `web_search`，以及 SparkAI WorkSpace 的 `experience` 与成果查询工具完成任务；不得自建 Bing/DuckDuckGo 搜索器。`view_image` 必须把本地图片作为 `input_image` 回到当前主模型上下文，不能另起一次视觉模型请求代替。conversation compact、toolmemory 和底层 `context_manage` 由运行时维护，不向主 Agent 暴露内部 entry ID。这些过程不得创建画布节点或演化为手动工作流。
+- `image_gen` 是唯一图片执行工具，允许的任务语义为 `generate`、`edit`、`replace`、`variants`、`layers`、`cutout`、`redraw`。主 Agent 可使用与 Codex 对齐的 `shell_command`、`view_image`、Responses 原生 `web_search`，以及 Sparkvas 的 `experience` 与成果查询工具完成任务；不得自建 Bing/DuckDuckGo 搜索器。`view_image` 必须把本地图片作为 `input_image` 回到当前主模型上下文，不能另起一次视觉模型请求代替。conversation compact、toolmemory 和底层 `context_manage` 由运行时维护，不向主 Agent 暴露内部 entry ID。这些过程不得创建画布节点或演化为手动工作流。
 - `doubao-seedance-2-0-260128` 已接入待验证的独立视频任务适配器、画布入口和 `canvas.generate-video` CLI，但兼容请求仍不是经真实 Token 固定的正式协议。未获得用户明确授权前不得发起真实 Seedance 请求；不得用 Chat Completions 代替 create/poll/download，也不得在创建结果不明时自动重建。真实验证后必须按 Base URL/Token 更新协议画像与计费边界。
 - `view_image detail=high` 可为模型上下文生成受控尺寸、受控请求体的观察副本，`detail=original` 保留原分辨率；两者都不得覆盖项目原图、降低画布预览清晰度或把大体积 base64 长期写入会话持久化。
 - `replace` 和 `variants` 必须自动使用当前选中图片或附件作为来源；不得要求模型猜测或输出本地路径。`variants` 输出独立图片并使用 `variant` 关系。
@@ -63,7 +63,7 @@
 
 - 每次功能新增、功能修改、缺陷修复或 UI/交互调整完成后，交付前都必须完成 production build，并将最终源码打包为本地 Windows EXE；不能只更新源码或 `dist`，也不能用旧 EXE 代替本轮制品。用户已持续授权这类本地开发打包，无需每次另行询问；纯文档修改、仅规划和只读诊断不触发打包。
 - 默认执行 `corepack pnpm run package:win:unrestricted`；用户指定发行变体时使用对应命令。打包流程内成功执行的 production build 满足 `corepack pnpm run build` 要求，无需机械重复。交付时核对并提供真实 EXE 路径、文件大小和 SHA-256，在 `PROGRESS.md` 同步对应源码、打包结果及未验证项。构建或打包失败时必须明确报告失败和“EXE 未生成/未更新”，不得把仅通过专项测试描述为完成交付。
-- 每次打包成功并核对 EXE 身份后，自动使用该品牌安装器 `/S` 在本机安装/原位升级；用户已于 2026-10-15 持续授权，不再逐次询问。沿用注册目录；首次安装使用安装器的当前用户默认目录。不传重置快捷方式、清除数据、诊断绕过或强制降级参数，保留项目、设置、凭据与快捷方式偏好。安装前检查运行状态，运行中应用通过正常退出流程关闭；未保存内容或活动任务无法安全退出时保留现场并记录待安装，不强杀。启动安装器前，须确认当前用户所有同名 `SparkAIWorkSpace.exe` 安装/开发实例均已安全退出；NSIS 内核会按同名进程处理，不能依赖静默安装器关闭它们。安装后核对退出码、注册目录/版本、已安装 EXE 与 `resources/app.asar` 对应关系，并分别记录安装成功、失败或待安装；不能用“打包成功”代替“已安装”。
+- 每次打包成功并核对 EXE 身份后，自动使用该品牌安装器 `/S` 在本机安装/原位升级；用户已于 2026-10-15 持续授权，不再逐次询问。沿用注册目录；首次安装使用安装器的当前用户默认目录。不传重置快捷方式、清除数据、诊断绕过或强制降级参数，保留项目、设置、凭据与快捷方式偏好。安装前检查运行状态，运行中应用通过正常退出流程关闭；未保存内容或活动任务无法安全退出时保留现场并记录待安装，不强杀。启动安装器前，须确认当前用户所有同名 `Sparkvas.exe`（以及升级前残留的旧 `SparkAIWorkSpace.exe`）安装/开发实例均已安全退出；NSIS 内核会按同名进程处理，不能依赖静默安装器关闭它们。安装后核对退出码、注册目录/版本、已安装 EXE 与 `resources/app.asar` 对应关系，并分别记录安装成功、失败或待安装；不能用“打包成功”代替“已安装”。
 - 每次打包成功后，自动更新 `GOAL.md`、`PROGRESS.md` 的当前状态、功能范围、源码对应关系、实际验证、EXE 路径/大小/SHA-256、安装结果和剩余边界，并核对/同步 `docs/CONTEXT_MAP.md`；涉及工作区边界时同步根 `WORKSPACE_CONTEXT_MAP.md`。随后将本轮对应源码和上下文文档提交并推送到当前配置的 upstream（当前为 `origin/main`），核对实际远端提交。用户已于 2026-10-15 持续授权该流程，无需每次重新询问提交或 push；保留无关未提交工作，普通推送，失败时分别报告打包、安装、文档、Git 同步状态并记录真实错误。本地开发包的 Git 同步不代替正式发布；EXE 二进制上传、Release 和标签发布仍需单独授权，生成物与私有配置继续遵循现有 ignore 规则。
 - 当前测试开发阶段只运行改动直接影响的专项测试；不机械运行无关测试。开发 EXE 可以记录 Bundle 结果，但超限暂不阻断构建或 NSIS 打包；只有准备候选制品或用户明确要求正式发布时才扩大门禁，正式发布按 `release:final` 全量验证。
 - 正式发布候选必须运行并通过 `corepack pnpm run test:bundle`；正式 JS 不得包含 `__naimageAIDebug`、`runLayerStackSuite`、`runMixedStressSuite` 等诊断控制面，废弃风格库资源不得被复制进 `dist`。

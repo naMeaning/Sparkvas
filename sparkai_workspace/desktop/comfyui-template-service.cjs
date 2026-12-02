@@ -13,7 +13,7 @@ const clean = value => String(value || "").replace(/[\u0000-\u001f]/g, "").slice
 function builtIn(kind) {
   if (kind === "cutout") return { id: "stock-cutout", label: "蒙版抠图（标记移除区）", version: 1, builtIn: true, capability: "cutout", schemaVersion: CAPABILITY_SCHEMA_VERSION, policyVersion: CAPABILITY_POLICY_VERSION,
     workflow: { "10": { class_type: "LoadImage", inputs: { image: "source.png" } }, "11": { class_type: "LoadImageMask", inputs: { image: "mask.png", channel: "alpha" } },
-      "12": { class_type: "JoinImageWithAlpha", inputs: { image: ["10", 0], alpha: ["11", 0] } }, "9": { class_type: "SaveImage", inputs: { images: ["12", 0], filename_prefix: "SparkAI" } } },
+      "12": { class_type: "JoinImageWithAlpha", inputs: { image: ["10", 0], alpha: ["11", 0] } }, "9": { class_type: "SaveImage", inputs: { images: ["12", 0], filename_prefix: "Sparkvas" } } },
     inputMappings: [{ nodeId: "10", inputName: "image", kind: "sourceImage" }, { nodeId: "11", inputName: "image", kind: "maskImage" }], outputNodeId: "9" };
   const workflow = {
     "4": { class_type: "CheckpointLoaderSimple", inputs: { ckpt_name: "model.safetensors" } },
@@ -21,7 +21,7 @@ function builtIn(kind) {
     "7": { class_type: "CLIPTextEncode", inputs: { text: "", clip: ["4", 1] } },
     "3": { class_type: "KSampler", inputs: { model: ["4", 0], positive: ["6", 0], negative: ["7", 0], latent_image: ["5", 0], seed: -1, steps: 20, cfg: 7, sampler_name: "euler", scheduler: "normal", denoise: kind === "img2img" ? 0.65 : kind === "inpaint" ? 0.75 : 1 } },
     "8": { class_type: "VAEDecode", inputs: { samples: ["3", 0], vae: ["4", 2] } },
-    "9": { class_type: "SaveImage", inputs: { images: ["8", 0], filename_prefix: "SparkAI" } }
+    "9": { class_type: "SaveImage", inputs: { images: ["8", 0], filename_prefix: "Sparkvas" } }
   };
   const inputMappings = [
     { nodeId: "6", inputName: "text", kind: "prompt" }, { nodeId: "7", inputName: "text", kind: "negative" },

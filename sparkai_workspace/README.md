@@ -1,15 +1,15 @@
-# SparkAI WorkSpace
+# Sparkvas
 
-SparkAI WorkSpace 是一个 Windows 桌面应用。你可以把素材、文字要求和生成结果放在同一个项目画布里，边看边改，也能回头找到每张图的来源。
+Sparkvas 是一个 Windows 桌面应用。你可以把素材、文字要求和生成结果放在同一个项目画布里，边看边改，也能回头找到每张图的来源。
 
 ![真实九图项目、图片来源关系与 Agent 时间线](./docs/assets/github/hero-canvas.webp)
 
-> 公开下载是 [GitHub Release v1.0.9](https://github.com/naMeaning/SparkAI-WorkSpace/releases/tag/v1.0.9)。界面截图来自 `main` 对应的本地开发构建；后续能力尚未进入该公开安装包。
+> 公开下载是 [GitHub Release v1.0.9](https://github.com/naMeaning/Sparkvas/releases/tag/v1.0.9)。界面截图来自 `main` 对应的本地开发构建；后续能力尚未进入该公开安装包。
 
 ## 先看几个例子
 
 - [GitHub 产品展示：真实作品、界面截图和使用示例](./docs/GITHUB_SHOWCASE.md)
-- [下载 v1.0.9](https://github.com/naMeaning/SparkAI-WorkSpace/releases/tag/v1.0.9)
+- [下载 v1.0.9](https://github.com/naMeaning/Sparkvas/releases/tag/v1.0.9)
 - [完整文档索引](./docs/README.md)
 
 ## 你可以用它做什么
@@ -29,7 +29,7 @@ SparkAI WorkSpace 是一个 Windows 桌面应用。你可以把素材、文字�
 
 ## 试着做一张图
 
-1. 从 [v1.0.9 Release](https://github.com/naMeaning/SparkAI-WorkSpace/releases/tag/v1.0.9) 下载 Windows x64 安装包。
+1. 从 [v1.0.9 Release](https://github.com/naMeaning/Sparkvas/releases/tag/v1.0.9) 下载 Windows x64 安装包。
 2. 按[接入说明](./docs/NEW_API_DUAL_ACCESS_AND_ACTIVATION.md)配置模型服务。公开 v1.0.9 仍保留旧自定义接入授权流程；免费双接入属于主分支开发版。
 3. 新建项目，导入一张图片，标记它是原图或参考图；纯文字生图可跳过导入。
 4. 在右侧 Agent 写清楚主体、场景、需要保留的内容和输出数量。

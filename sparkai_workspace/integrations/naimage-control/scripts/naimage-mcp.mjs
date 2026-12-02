@@ -68,7 +68,7 @@ function startNaimageIfNeeded(connection) {
   if (existsSync(endpointPath)) return;
   const executablePath = path.resolve(String(connection.executablePath || ""));
   if (!existsSync(executablePath)) {
-    throw new Error("SparkAI WorkSpace is not running and its executable could not be found. Start SparkAI WorkSpace and retry.");
+    throw new Error("Sparkvas is not running and its executable could not be found. Start Sparkvas and retry.");
   }
   const child = spawn(executablePath, [], {
     detached: true,
@@ -88,7 +88,7 @@ async function waitForEndpoint(endpointPath, timeoutMs = 30_000) {
   while (Date.now() < deadline) {
     if (existsSync(endpointPath)) {
       try {
-        const endpoint = readJson(endpointPath, "SparkAI WorkSpace automation endpoint");
+        const endpoint = readJson(endpointPath, "Sparkvas automation endpoint");
         const port = Number(endpoint.port);
         const token = String(endpoint.token || "");
         if (Number.isInteger(port) && port > 0 && port <= 65_535 && token) {
@@ -100,12 +100,12 @@ async function waitForEndpoint(endpointPath, timeoutMs = 30_000) {
     }
     await wait(200);
   }
-  throw new Error("SparkAI WorkSpace automation endpoint did not become ready within 30 seconds.");
+  throw new Error("Sparkvas automation endpoint did not become ready within 30 seconds.");
 }
 
 async function resolveEndpoint(connectionPath) {
-  const connection = readJson(connectionPath, "SparkAI WorkSpace connection metadata");
-  if (!connection.endpointPath) throw new Error("SparkAI WorkSpace connection metadata does not contain endpointPath.");
+  const connection = readJson(connectionPath, "Sparkvas connection metadata");
+  if (!connection.endpointPath) throw new Error("Sparkvas connection metadata does not contain endpointPath.");
   startNaimageIfNeeded(connection);
   return waitForEndpoint(path.resolve(String(connection.endpointPath)));
 }
@@ -120,10 +120,10 @@ async function requestJson(url, options, timeoutMs) {
     try {
       payload = text ? JSON.parse(text) : {};
     } catch {
-      throw new Error(`SparkAI WorkSpace returned non-JSON HTTP ${response.status}.`);
+      throw new Error(`Sparkvas returned non-JSON HTTP ${response.status}.`);
     }
     if (!response.ok || payload?.ok === false) {
-      const error = new Error(String(payload?.error || `SparkAI WorkSpace returned HTTP ${response.status}.`));
+      const error = new Error(String(payload?.error || `Sparkvas returned HTTP ${response.status}.`));
       if (payload?.code) error.code = String(payload.code);
       if (isObject(payload?.details)) error.details = payload.details;
       throw error;
@@ -137,7 +137,7 @@ async function requestJson(url, options, timeoutMs) {
 export async function invokeAutomationTool(name, args, options = {}) {
   const registry = options.registry || loadAutomationTools(options.schemaPath);
   const command = registry.byName.get(name);
-  if (!command) throw new Error(`Unknown SparkAI WorkSpace automation command: ${name}`);
+  if (!command) throw new Error(`Unknown Sparkvas automation command: ${name}`);
   if (!isObject(args)) throw new Error("Tool arguments must be a JSON object.");
   const timeoutMs = boundedTimeout(options.timeoutMs ?? args.timeoutMs);
   const endpoint = options.endpoint || await resolveEndpoint(options.connectionPath || defaultConnectionPath);
@@ -178,7 +178,7 @@ export function createMcpRequestHandler(options = {}) {
           : MCP_PROTOCOL_VERSION,
         capabilities: { tools: { listChanged: false } },
         serverInfo: { name: "naimage-control", version: String(registry.version || 1) },
-        instructions: "Use the shared SparkAI WorkSpace command registry. Inspect state before mutations and preserve explicit charge/destructive authorization boundaries."
+        instructions: "Use the shared Sparkvas command registry. Inspect state before mutations and preserve explicit charge/destructive authorization boundaries."
       };
     }
     if (method === "ping") return {};

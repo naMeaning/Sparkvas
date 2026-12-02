@@ -23,7 +23,7 @@ function main() {
     const service = createAgentIntegrationService({
       appRoot,
       endpointPath: path.join(root, "endpoint.json"),
-      executablePath: path.join(root, "SparkAIWorkSpace.exe"),
+      executablePath: path.join(root, "Sparkvas.exe"),
       log: () => {}
     });
     const installed = service.install(["codex"]);

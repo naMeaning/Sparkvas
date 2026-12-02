@@ -1,4 +1,16 @@
-# SparkAI WorkSpace 进度
+# Sparkvas 进度
+
+## 当前开发状态 · Sparkvas 品牌与 Windows 安装身份迁移（2026-12-02）
+
+- 以 `main` / `d5b3447` 为基线，在隔离 worktree 内将可见品牌与 Windows 打包/安装/卸载/快捷方式身份迁移到 `Sparkvas`；升级兼容 ABI（App ID、NSIS GUID、`%APPDATA%\naimage`、`.naimage`、`naimage-studio` 更新 product、`naimage-Restart-Update-*`、`naimage-control`、`sparkai.*` 内部 ID）保持不变。GitHub 仓库已由 `naMeaning/SparkAI-WorkSpace` 改名为 `naMeaning/Sparkvas`。
+- 覆盖范围：Electron 主进程、preload 可见文案、Renderer、Agent Runtime/Prompt、内置插件 publisher、自动化 CLI/MCP 文案、WPF 安装/卸载器、NSIS include、安装器 BMP 资源、访问策略与发布脚本、项目/窗口/帮助/法律文档。
+- `typecheck` 通过。直接影响品牌的 selftest 均通过：`test:access-variant`、`test:agent-integration`、`test:comfyui-executor`、`test:automation-service`（含共享命令 schema `--check`）、`test:mcp-wrapper`、`test:project-io`、`test:settings-persistence`、`test:update`、`test:release-orchestrator`。隔离 Electron 快速 UI 冒烟 0 失败、0 真实请求，`titlebarBrandVisible: true`，报告 [.diagnostics/electron/aidebug-2026-12-02T10-14-22-300Z/report.json](.diagnostics/electron/aidebug-2026-12-02T10-14-22-300Z/report.json)。
+- 另有 4 项失败在干净 `d5b3447` worktree 上同样复现，属既有/环境问题，本轮未修改：`test:update-rollback`（第二个 Main 进程触发托管目录 owner lock）、`test:workspace-glass-ui`（断言 `模板`，源码为 `旧需求模板`）、`plugin-system-selftest`（画布工具栏贡献点断言）、`scientific-runner-selftest`（本机无真实 Python，退出码 9009）。
+- `corepack pnpm run package:win:unrestricted` 退出码 0（PATH 缺少 `pnpm.cmd`，使用临时 `pnpm.cmd` shim 调用 corepack，未改产品代码）。安装器 `release/Sparkvas-Unrestricted-Setup-1.0.9-x64.exe` 为 110,246,912 B，SHA-256 `a5600e8934d56ac9b8f86cf0a26e0b8d0273cb442e6291c7003b6b8f0b866f0f`；内嵌核心安装器 `naimage-Core-1.0.9-x64.exe` SHA-256 `cfa384e6cf3959f23cc28407420f13b40c4103e83f86ee9900562a69b00cfee5`。`release/win-unpacked/Sparkvas.exe` 为 232,719,872 B，SHA-256 `70bb0164dd12ba1b08e8f263e14e8782b9390a59f335caf908488cd70492e8cf`；`app.asar` 为 53,591,010 B，SHA-256 `4e66bfb55e14b01a9d868455256eab38f6d996b3b3b0608ca292b1777b21738c`。EXE 版本信息 ProductName/FileDescription 为 `Sparkvas`，安装器为 `Sparkvas Installer`，版本均为 1.0.9。
+- packaged smoke 退出码 0，报告 [.diagnostics/release/packaged-smoke-2026-12-02T10-21-17-801Z/report.json](.diagnostics/release/packaged-smoke-2026-12-02T10-21-17-801Z/report.json)：`result.ok=true`、`failure=""`、窗口标题 `Sparkvas`、运行时卫生检查通过。品牌安装器 UI smoke 退出码 0，19 个场景全部通过，报告 [.diagnostics/release/branded-installer-ui-2026-12-02T10-21-50-628Z/report.json](.diagnostics/release/branded-installer-ui-2026-12-02T10-21-50-628Z/report.json)。
+- 品牌安装器 `/S` 原位升级退出码 0。安装日志确认 `mode=upgrade`、目标 `E:\sparkai-workspace\naimage`、`shortcutPolicy=preserve`、核心安装器退出 0；升级中的旧卸载阶段 `deleteUserData=False`。已安装 `Sparkvas.exe` 与 `resources/app.asar` 的 SHA-256 分别与打包产物一致；`SparkAIWorkSpace.exe`、`SparkAIWorkSpace-uninstaller.exe`、`Uninstall SparkAIWorkSpace.exe` 已清理。注册表 GUID `887890c3-49de-5e86-9a32-28781d680b7f` 保持，`InstallLocation` 不变，`DisplayName=Sparkvas`、`DisplayVersion=1.0.9`、卸载器指向 `Sparkvas-uninstaller.exe`、`ShortcutName=Sparkvas`。桌面与开始菜单均为 `Sparkvas.lnk`，旧 `SparkAI WorkSpace.lnk` 已移除。`%APPDATA%\naimage\data` 16 个文件（设置、凭据缓存、项目列表、记忆与受管状态）升级前后哈希完全一致。
+- 安装器归档于 [release/local-deliveries/rename-sparkvas-2026-12-02/Sparkvas-Unrestricted-Setup-1.0.9-x64.exe](release/local-deliveries/rename-sparkvas-2026-12-02/Sparkvas-Unrestricted-Setup-1.0.9-x64.exe)；安装与数据保留审计 [.diagnostics/rename-sparkvas-2026-12-02/install-audit.json](.diagnostics/rename-sparkvas-2026-12-02/install-audit.json)。GitHub 仓库 `naMeaning/Sparkvas` 已改名；本地工作区目录名 `E:\003Projects\SparkAI-WorkSpace` 的改名受当前会话工作目录锁定影响，待会话退出后重试，结果另行记录。
+- 本轮为本地开发交付，未发起真实模型/图片/视频/ComfyUI 请求，未创建 tag/Release、未上传 EXE。正式发布仍需单独授权。
 
 ## 当前开发状态 · 选图修改（2026-11-25）
 

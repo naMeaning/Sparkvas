@@ -51,13 +51,13 @@ internal static class UninstallerDataPolicyProbe
             var pageControlsReusable = window.VerifyPageReuseForDiagnostics();
             var closeHelpMatchesWindow = string.Equals(
                 System.Windows.Automation.AutomationProperties.GetHelpText(window.CloseButton),
-                "关闭 SparkAI WorkSpace 卸载程序",
+                "关闭 Sparkvas 卸载程序",
                 StringComparison.Ordinal);
             var versionInfo = FileVersionInfo.GetVersionInfo(typeof(Program).Assembly.Location);
             var productVersion = versionInfo.ProductVersion ?? "";
             var metadataClean = !string.IsNullOrWhiteSpace(productVersion) &&
                                 !productVersion.Contains("+") &&
-                                string.Equals(versionInfo.ProductName, "SparkAI WorkSpace", StringComparison.Ordinal) &&
+                                string.Equals(versionInfo.ProductName, "Sparkvas", StringComparison.Ordinal) &&
                                 string.Equals(versionInfo.CompanyName, "namean", StringComparison.Ordinal);
             window.Close();
             var path = Path.GetFullPath(destination);
@@ -270,7 +270,7 @@ internal static class UninstallerEngine
             log.AppendLine($"[{DateTimeOffset.Now:O}] another install or uninstall operation is active");
             await WriteAllTextAsync(logPath, log.ToString());
             return new UninstallResult(1618, false,
-                "另一个 SparkAI WorkSpace 安装、更新或卸载操作正在进行，请等待其完成后重试。", logPath);
+                "另一个 Sparkvas 安装、更新或卸载操作正在进行，请等待其完成后重试。", logPath);
         }
         log.AppendLine($"[{DateTimeOffset.Now:O}] operationLock={(joinedParentUpgrade ? "joined-parent-upgrade" : "owner")}");
         var tempRoot = Path.Combine(Path.GetTempPath(), "naimage-studio-uninstaller", Guid.NewGuid().ToString("N"));
@@ -337,7 +337,7 @@ internal static class UninstallerEngine
                 installedExecutable = BrandIdentity.FindExecutable(options.InstallDirectory);
             }
             if (!string.IsNullOrWhiteSpace(installedExecutable) && File.Exists(installedExecutable))
-                throw new InvalidOperationException("程序仍在运行，未能完整移除。请关闭 SparkAI WorkSpace 后重试。");
+                throw new InvalidOperationException("程序仍在运行，未能完整移除。请关闭 Sparkvas 后重试。");
 
             if (options.DeleteUserData)
             {
@@ -408,7 +408,7 @@ internal static class UninstallerEngine
                 progress?.Report(new UninstallProgress(42, "恢复卸载", "卸载内核响应超时，正在重新检查并继续清理"));
             }
         }
-        throw new TimeoutException("卸载内核长时间未响应，已停止本次操作。请关闭 SparkAI WorkSpace 后重试；重复执行会继续清理未完成的组件。");
+        throw new TimeoutException("卸载内核长时间未响应，已停止本次操作。请关闭 Sparkvas 后重试；重复执行会继续清理未完成的组件。");
     }
 
     private static void ScheduleSelfRemoval(string installDirectory)
@@ -529,7 +529,7 @@ internal sealed class UninstallerWindow : BrandWindow
     internal int ResultCode { get; private set; } = 1223;
 
     internal UninstallerWindow(string[] args, UninstallArguments options)
-        : base("SparkAI WorkSpace 卸载程序", "安全卸载")
+        : base("Sparkvas 卸载程序", "安全卸载")
     {
         _options = options;
         _preserveToggle = new BrandToggle("保留项目、会话、设置与图片库（推荐）", true);
@@ -548,7 +548,7 @@ internal sealed class UninstallerWindow : BrandWindow
             case "data-confirm": _preserveToggle.IsChecked = false; ShowDataConfirmation(); break;
             case "progress": ShowProgressPreview(); break;
             case "complete": ShowComplete(true); break;
-            case "error": ShowError("SparkAI WorkSpace 仍在运行，请关闭后重试。", @"C:\Users\Demo\AppData\Local\naimage\installer-logs\uninstall.log"); break;
+            case "error": ShowError("Sparkvas 仍在运行，请关闭后重试。", @"C:\Users\Demo\AppData\Local\naimage\installer-logs\uninstall.log"); break;
             default: ShowConfirm(); break;
         }
     }
@@ -612,7 +612,7 @@ internal sealed class UninstallerWindow : BrandWindow
         warningCard.Margin = new Thickness(0, 13, 0, 0);
         warningCard.BorderBrush = BrandPalette.Brush(BrandPalette.Blue);
         stack.Children.Add(warningCard);
-        SetPage("UNINSTALL", "卸载 SparkAI WorkSpace", "移除程序组件与系统快捷入口。你可以明确决定是否保留本地创作数据。", stack);
+        SetPage("UNINSTALL", "卸载 Sparkvas", "移除程序组件与系统快捷入口。你可以明确决定是否保留本地创作数据。", stack);
         BackButton.Visibility = Visibility.Collapsed;
         SecondaryButton.Visibility = Visibility.Visible;
         SetButtonLabel(SecondaryButton, "取消");
@@ -687,7 +687,7 @@ internal sealed class UninstallerWindow : BrandWindow
         stack.Children.Add(_progressDetail);
         _progressBar.Margin = new Thickness(0, 24, 0, 0);
         stack.Children.Add(_progressBar);
-        SetPage("REMOVING", "正在卸载 SparkAI WorkSpace", "请保持此窗口开启，卸载器会先关闭应用再安全移除组件。", stack);
+        SetPage("REMOVING", "正在卸载 Sparkvas", "请保持此窗口开启，卸载器会先关闭应用再安全移除组件。", stack);
         BackButton.Visibility = Visibility.Collapsed;
         SecondaryButton.Visibility = Visibility.Collapsed;
         PrimaryButton.Visibility = Visibility.Collapsed;
@@ -714,7 +714,7 @@ internal sealed class UninstallerWindow : BrandWindow
         };
         ((TextBlock)mark.Child).TextAlignment = TextAlignment.Center;
         stack.Children.Add(mark);
-        var title = Text("SparkAI WorkSpace 已从这台电脑移除。", 17, BrandPalette.Text, FontWeights.SemiBold);
+        var title = Text("Sparkvas 已从这台电脑移除。", 17, BrandPalette.Text, FontWeights.SemiBold);
         title.Margin = new Thickness(0, 20, 0, 8);
         stack.Children.Add(title);
         stack.Children.Add(Text(preserve
@@ -729,7 +729,7 @@ internal sealed class UninstallerWindow : BrandWindow
         SetButtonTone(PrimaryButton, BrandButtonTone.Primary);
         CloseEnabled = true;
         SetKeyboardButtons(PrimaryButton, null);
-        FooterNote.Text = preserve ? "感谢使用 SparkAI WorkSpace" : "本地数据清理已完成";
+        FooterNote.Text = preserve ? "感谢使用 Sparkvas" : "本地数据清理已完成";
     }
 
     private void ShowError(string message, string logPath)

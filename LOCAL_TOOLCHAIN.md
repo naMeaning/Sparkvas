@@ -82,11 +82,11 @@ python --version
 
 ## 从冻结源码到 Release
 
-发布名决策（2026-09-20）：
+发布名决策（2026-12-02，替代 2026-09-20 的 `SparkAI-WorkSpace` 命名）：
 
-- 发布项目/GitHub Release 展示名统一使用 **`SparkAI-WorkSpace`**。
-- 应用内用户可见名称继续以代码中的 **`SparkAI WorkSpace`** 为准；不要因此改动 `appId=org.sparkai.naimage`、`executableName=SparkAIWorkSpace`、`naimage-studio` 更新 product、协议或用户数据目录，这些是升级兼容 ABI。
-- 当前 Windows 安装包代码生成的 canonical 文件名是 `SparkAI-WorkSpace-Unrestricted-Setup-<version>-x64.exe`；SparkAPI 变体为 `SparkAI-WorkSpace-SparkAPI-Setup-<version>-x64.exe`。Restart ASAR 仍必须保留 `naimage-Restart-Update-<version>-x64.asar`。
+- 发布项目、GitHub 仓库（`naMeaning/Sparkvas`）、GitHub Release 展示名与应用内用户可见名称统一使用 **`Sparkvas`**。
+- Windows 主程序与安装器身份同步切换为 `executableName=Sparkvas`（`Sparkvas.exe`）、`Sparkvas Installer.exe`、`Sparkvas Uninstaller.exe`、`Sparkvas-uninstaller.exe` 与 `Sparkvas.lnk`；继续保留升级兼容 ABI：`appId=org.sparkai.naimage`、`nsis.guid=887890c3-49de-5e86-9a32-28781d680b7f`、`naimage-studio` 更新 product、`%APPDATA%\naimage`、`.naimage` 与 `naimage-control`。
+- 当前 Windows 安装包代码生成的 canonical 文件名是 `Sparkvas-Unrestricted-Setup-<version>-x64.exe`；SparkAPI 变体为 `Sparkvas-SparkAPI-Setup-<version>-x64.exe`。Restart ASAR 仍必须保留 `naimage-Restart-Update-<version>-x64.asar`。
 
 桌面正式发布顺序由 `sparkai_workspace/docs/RELEASE_CHECKLIST.md` 和 `scripts/release/windows-release-orchestrator.mjs` 共同定义：
 
@@ -100,14 +100,14 @@ python --version
    git status --short --branch
    git remote -v
    git push origin <冻结分支>
-   git tag -a v<version> -m "SparkAI-WorkSpace v<version>"
+   git tag -a v<version> -m "Sparkvas v<version>"
    git push origin v<version>
-   gh release create v<version> --repo <owner>/SparkAI-WorkSpace `
-     --title "SparkAI-WorkSpace v<version>" `
-     release/SparkAI-WorkSpace-Unrestricted-Setup-<version>-x64.exe `
+   gh release create v<version> --repo <owner>/Sparkvas `
+     --title "Sparkvas v<version>" `
+     release/Sparkvas-Unrestricted-Setup-<version>-x64.exe `
      release/naimage-Restart-Update-<version>-x64.asar `
      release/desktop-release.json `
-     release/SparkAI-WorkSpace-Unrestricted-Setup-<version>-x64.exe.json `
+     release/Sparkvas-Unrestricted-Setup-<version>-x64.exe.json `
      release/SHA256SUMS.txt
    ```
 

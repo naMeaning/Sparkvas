@@ -40,7 +40,7 @@ const packageMetadata = JSON.parse(readFileSync(join(projectRoot, "package.json"
 const productVersion = String(packageMetadata.version || "").trim();
 const releaseDir = join(projectRoot, "release");
 const brandedUninstallerDir = join(projectRoot, ".release-tools", "brand-uninstaller");
-const brandedUninstaller = join(brandedUninstallerDir, "SparkAI WorkSpace Uninstaller.exe");
+const brandedUninstaller = join(brandedUninstallerDir, "Sparkvas Uninstaller.exe");
 const brandedInstallerDir = join(projectRoot, ".release-tools", "brand-installer");
 const coreInstallerName = windowsCoreInstallerArtifactName(productVersion);
 const legacyInstallerName = windowsLegacyInstallerArtifactName(productVersion);
@@ -247,7 +247,7 @@ async function wrapCoreInstaller() {
       `-p:CoreInstallerHashPath=${coreHashPath}`
     ]
   );
-  const publishedInstaller = join(publishDir, "SparkAI WorkSpace Installer.exe");
+  const publishedInstaller = join(publishDir, "Sparkvas Installer.exe");
   if (!existsSync(publishedInstaller)) throw new Error(`Branded setup was not produced: ${publishedInstaller}`);
   copyFileSync(publishedInstaller, finalInstaller);
 

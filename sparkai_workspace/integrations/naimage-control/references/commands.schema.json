@@ -2282,7 +2282,7 @@
         {
           "name": "debug.capture-window",
           "surface": "service",
-          "description": "Capture the focused SparkAI WorkSpace window into the bounded diagnostic directory. The caller cannot choose an arbitrary path or window.",
+          "description": "Capture the focused Sparkvas window into the bounded diagnostic directory. The caller cannot choose an arbitrary path or window.",
           "parameters": {
             "type": "object",
             "additionalProperties": false,

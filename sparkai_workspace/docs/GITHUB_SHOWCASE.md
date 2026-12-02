@@ -1,8 +1,8 @@
 # GitHub 产品展示
 
-这里放的是 SparkAI WorkSpace 的实际作品、软件截图和一个完整例子。9 张作品来自 2026-10-18 的展示项目，每次请求只生成 1 张，保存后再做下一张。本页复用已验证的图片，没有重新发起模型请求，也没有使用占位图或测试报告截图。
+这里放的是 Sparkvas 的实际作品、软件截图和一个完整例子。9 张作品来自 2026-10-18 的展示项目，每次请求只生成 1 张，保存后再做下一张。本页复用已验证的图片，没有重新发起模型请求，也没有使用占位图或测试报告截图。
 
-公开下载是 [v1.0.9 Release](https://github.com/naMeaning/SparkAI-WorkSpace/releases/tag/v1.0.9)。下面的界面来自 `main` 分支的本地安装版本，应用版本号仍是 `1.0.9`。它和公开下载的 v1.0.9 不是同一个构建，项目知识、成果检索和后续模板改进目前还没有进入公开 Release。
+公开下载是 [v1.0.9 Release](https://github.com/naMeaning/Sparkvas/releases/tag/v1.0.9)。下面的界面来自 `main` 分支的本地安装版本，应用版本号仍是 `1.0.9`。它和公开下载的 v1.0.9 不是同一个构建，项目知识、成果检索和后续模板改进目前还没有进入公开 Release。
 
 ## 先看界面
 
@@ -176,6 +176,6 @@
 
 ## 版本和费用
 
-软件本身不收取使用费，模型费用由上游服务商决定。这里展示的是一组已经完成的图片操作，不代表所有模型、New API/Sub2API 站点或视频/Seedance 能力都经过验证。公开下载以 [GitHub v1.0.9 Release](https://github.com/naMeaning/SparkAI-WorkSpace/releases/tag/v1.0.9) 为准，`main` 分支的新功能不会自动出现在这个 Release 里。
+软件本身不收取使用费，模型费用由上游服务商决定。这里展示的是一组已经完成的图片操作，不代表所有模型、New API/Sub2API 站点或视频/Seedance 能力都经过验证。公开下载以 [GitHub v1.0.9 Release](https://github.com/naMeaning/Sparkvas/releases/tag/v1.0.9) 为准，`main` 分支的新功能不会自动出现在这个 Release 里。
 
 发布前请执行[隐私与发布前检查](./PRIVACY_AND_PUBLISHING.md)。本页不包含 API Key、Cookie、Token、License、签名 URL、客户资料或本机绝对路径。

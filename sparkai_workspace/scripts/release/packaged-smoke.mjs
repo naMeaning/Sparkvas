@@ -20,7 +20,7 @@ const materialImageArg = process.argv.find((item) => item.startsWith("--material
 const materialImagePath = materialImageArg ? resolve(materialImageArg.split("=").slice(1).join("=")) : "";
 if (materialImagePath && !checkImageAdaptation) throw new Error("--material-image requires --check-image-adaptation.");
 if (checkImageAdaptation && liveNetwork) throw new Error("The packaged image adaptation check requires isolated local fixtures.");
-const executable = resolve(exeArg?.split("=").slice(1).join("=") || join(projectRoot, "release", "win-unpacked", "SparkAIWorkSpace.exe"));
+const executable = resolve(exeArg?.split("=").slice(1).join("=") || join(projectRoot, "release", "win-unpacked", "Sparkvas.exe"));
 const sourceSettings = settingsArg ? resolve(settingsArg.split("=").slice(1).join("=")) : "";
 const themeRegistry = JSON.parse(readFileSync(join(projectRoot, "runtime", "glass-theme-presets.json"), "utf8"));
 const themeDefinitions = Object.fromEntries(Object.entries(themeRegistry.themes).map(([id, theme]) => [id, {
@@ -363,7 +363,7 @@ try {
       ok: Boolean(
         settings && projects?.ok && smoke?.ok && saved?.ok && readBack?.ok &&
         imported?.ok && semantic?.ok && psd?.ok && thumbnail?.ok && network?.ok &&
-        title === "SparkAI WorkSpace" && bodyText.length > 20 && appearance.ok
+        title === "Sparkvas" && bodyText.length > 20 && appearance.ok
       ),
       title,
       bodyTextLength: bodyText.length,

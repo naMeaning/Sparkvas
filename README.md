@@ -1,4 +1,4 @@
-# SparkAI WorkSpace
+# Sparkvas
 
 一个免费的 Windows 图片创作工作台。把素材放进项目，用自然语言告诉 Agent 要生成或修改什么，再在画布上比较、整理和继续编辑。
 
@@ -6,7 +6,7 @@
 
 ![真实九图项目、图片来源关系与 Agent 时间线](sparkai_workspace/docs/assets/github/hero-canvas.webp)
 
-截图来自 `main` 对应的本地开发构建；公开安装包为 [v1.0.9](https://github.com/naMeaning/SparkAI-WorkSpace/releases/tag/v1.0.9)，后续开发能力尚未进入该 Release。[查看真实作品、七种界面视角和来源记录](sparkai_workspace/docs/GITHUB_SHOWCASE.md)。
+截图来自 `main` 对应的本地开发构建；公开安装包为 [v1.0.9](https://github.com/naMeaning/Sparkvas/releases/tag/v1.0.9)，后续开发能力尚未进入该 Release。[查看真实作品、七种界面视角和来源记录](sparkai_workspace/docs/GITHUB_SHOWCASE.md)。
 
 ## 接入方式
 
@@ -15,7 +15,7 @@
 
 软件免费；模型调用费用由你选择的上游服务商收取。SparkAPI 专用版只提供官方账号登录。
 
-> 免费双接入已进入 `main` 和 2026-10-17 本地开发包，尚未更新公开 v1.0.9 安装包。旧包可能仍显示 Pro 提示；本次邀请体验请使用包含该改动的开发包。公开下载和版本变化以 [Releases](https://github.com/naMeaning/SparkAI-WorkSpace/releases) 为准。
+> 免费双接入与 Sparkvas 品牌改名已进入 `main` 本地开发包，尚未更新公开 v1.0.9 安装包。旧包可能仍显示旧名或 Pro 提示；本次邀请体验请使用包含该改动的开发包。公开下载和版本变化以 [Releases](https://github.com/naMeaning/Sparkvas/releases) 为准。
 
 ## 一个实际例子：同一只音箱，换个场景
 
@@ -47,4 +47,4 @@
 
 桌面客户端与本地 Agent 在 [sparkai_workspace/](sparkai_workspace/)，可选扩展服务在 [sparkai-extension/](sparkai-extension/)。New API / Sub2API 由使用者独立部署与升级。开发约定见 [AGENTS.md](AGENTS.md)，当前实现和验证范围见 [Progress](sparkai_workspace/PROGRESS.md)。
 
-欢迎通过 [Issues](https://github.com/naMeaning/SparkAI-WorkSpace/issues) 反馈问题。请附上应用版本和复现步骤，移除 API Key、Cookie、私人素材和本机路径。
+欢迎通过 [Issues](https://github.com/naMeaning/Sparkvas/issues) 反馈问题。请附上应用版本和复现步骤，移除 API Key、Cookie、私人素材和本机路径。

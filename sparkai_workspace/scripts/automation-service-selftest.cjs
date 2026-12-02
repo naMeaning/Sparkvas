@@ -131,7 +131,7 @@ async function main() {
     BrowserWindow: { getAllWindows: () => windows },
     configDir: root,
     version: "1.0.6",
-    executablePath: "C:\\Program Files\\SparkAI WorkSpace\\SparkAIWorkSpace.exe",
+    executablePath: "C:\\Program Files\\Sparkvas\\Sparkvas.exe",
     log: () => {}
   });
   try {

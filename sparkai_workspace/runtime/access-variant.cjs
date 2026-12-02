@@ -8,7 +8,7 @@ const ACCESS_VARIANT_DUAL = "dual-access";
 const ACCESS_VARIANT_SPARKAPI = "sparkapi-account";
 const OFFICIAL_SPARKAPI_BASE_URL = "https://sparkapi.org";
 const WINDOWS_INSTALLER_ARCH = "x64";
-const WINDOWS_INSTALLER_BRAND_STEM = "SparkAI-WorkSpace";
+const WINDOWS_INSTALLER_BRAND_STEM = "Sparkvas";
 
 function normalizeAccessVariant(value, fallback = ACCESS_VARIANT_DUAL) {
   const normalized = String(value || "").trim().toLowerCase();

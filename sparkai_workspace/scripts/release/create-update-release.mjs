@@ -60,7 +60,7 @@ const manifest = {
   published_at: new Date().toISOString(),
   minimum_version: minimumVersion,
   compatibility,
-  notes: Array.isArray(releaseNotes[version]) ? releaseNotes[version] : [`SparkAI WorkSpace ${version} 稳定性与体验更新。`],
+  notes: Array.isArray(releaseNotes[version]) ? releaseNotes[version] : [`Sparkvas ${version} 稳定性与体验更新。`],
   restart: artifact(restartPath, restartName),
   installer: artifact(installerPath, installerName)
 };

@@ -21,11 +21,26 @@ namespace Naimage.WindowsInstaller;
 
 internal static class BrandIdentity
 {
-    internal const string ExecutableFileName = "SparkAIWorkSpace.exe";
-    internal const string LegacyExecutableFileName = "naimage.exe";
-    internal const string UninstallerFileName = "SparkAIWorkSpace-uninstaller.exe";
-    internal const string LegacyUninstallerFileName = "naimage-uninstaller.exe";
+    internal const string ExecutableFileName = "Sparkvas.exe";
+    internal static readonly string[] LegacyExecutableFileNames =
+    {
+        "SparkAIWorkSpace.exe",
+        "naimage.exe"
+    };
+    internal const string UninstallerFileName = "Sparkvas-uninstaller.exe";
+    internal static readonly string[] LegacyUninstallerFileNames =
+    {
+        "SparkAIWorkSpace-uninstaller.exe",
+        "naimage-uninstaller.exe"
+    };
     internal static readonly string[] CoreUninstallerFileNames =
+    {
+        "Uninstall Sparkvas.exe",
+        "Uninstall SparkAI WorkSpace.exe",
+        "Uninstall SparkAIWorkSpace.exe",
+        "Uninstall naimage.exe"
+    };
+    internal static readonly string[] LegacyCoreUninstallerFileNames =
     {
         "Uninstall SparkAI WorkSpace.exe",
         "Uninstall SparkAIWorkSpace.exe",
@@ -34,7 +49,7 @@ internal static class BrandIdentity
 
     internal static string? FindExecutable(string directory)
     {
-        foreach (var name in new[] { ExecutableFileName, LegacyExecutableFileName })
+        foreach (var name in new[] { ExecutableFileName }.Concat(LegacyExecutableFileNames))
         {
             var path = Path.Combine(directory, name);
             if (File.Exists(path)) return path;
@@ -46,7 +61,7 @@ internal static class BrandIdentity
 
     internal static string? FindBrandedUninstaller(string directory)
     {
-        foreach (var name in new[] { UninstallerFileName, LegacyUninstallerFileName })
+        foreach (var name in new[] { UninstallerFileName }.Concat(LegacyUninstallerFileNames))
         {
             var path = Path.Combine(directory, name);
             if (File.Exists(path)) return path;
@@ -701,7 +716,7 @@ internal class BrandWindow : Window
             Margin = new Thickness(0, 0, 13, 0)
         };
         var brandText = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-        brandText.Children.Add(Text("SparkAI WorkSpace", 18.5, BrandPalette.Text, FontWeights.Bold));
+        brandText.Children.Add(Text("Sparkvas", 18.5, BrandPalette.Text, FontWeights.Bold));
         brandText.Children.Add(Text("AI VISUAL WORKSPACE", 9, BrandPalette.Mint, FontWeights.Bold));
         logoRow.Children.Add(logo);
         logoRow.Children.Add(brandText);

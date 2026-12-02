@@ -1,4 +1,4 @@
-# SparkAI WorkSpace 领域语言
+# Sparkvas 领域语言
 
 这个上下文定义桌面端 AI 视觉工作台的产品术语，包含 [Sparkvas 长期规划](docs/PRODUCT_STRATEGY_SPARKVAS_2026-11-16.md)中的概念。当前首版使用的术语与范围见 [工作流优先方案](docs/SPARKVAS_WORKFLOW_FIRST_REFACTOR_2026-11-20.md)。
 

@@ -1,4 +1,4 @@
-# SparkAI WorkSpace 工作区上下文地图
+# Sparkvas 工作区上下文地图
 
 > 2026-10-17 免费 Agent 生图工作台方向：新版桌面通用版移除 Pro 设备授权依赖，保留现有账号登录与 Base URL/API Key；正常启动、配置和模型请求不再调用 License 服务。旧 Electron License IPC 与服务仍保留原兼容行为，浏览器开发回退的状态查询直接返回免费状态。Extension 服务、数据、生产部署未修改，仍可服务旧客户端。全面 New API/Sub2API 账号适配属于后续工作，不能由本轮免费接入测试推断。制品、安装和推送证据统一见桌面 Progress；公开 v1.0.9 尚未包含本次改动。
 
@@ -202,7 +202,7 @@ corepack pnpm run package:extension
 | 模型目录/分组 | `desktop/model-catalog.cjs`, `desktop/account-token-service.cjs`, 设置/Agent UI | New API models/user groups/token group | 完整列表、默认模型、15 分钟运行缓存（过期先用旧目录）与离线磁盘快照；设置页 `cacheOnly` 不联网，显式刷新才更新；账号模型调用由所选 token 自身决定 group，模型请求体禁止额外 group |
 | Chat/Responses | Responses adapter、agent runtime、`desktop/new-api-client.cjs` | 所选账户 Key 直连 `/v1/chat/completions`、`/v1/responses`；自定义模式直连用户 Base URL | Bearer Key、tool schema、流事件、reasoning、错误协议，禁止 session cookie 与 group 进入模型请求 |
 | 图片生成/编辑 | runtime/core/main-process request、`runtime/image-batch-scheduler.cjs`、`desktop/new-api-client.cjs`、`desktop/new-api-transport.cjs`、`src/streaming-image-preview.ts` | 桌面当前默认直接请求用户原生 New API `/v1/images/generations` 与 `/v1/images/edits`；SparkAI Extension 仍独立提供可选 `POST /v1/image-tasks` / `GET /v1/image-tasks/:id` 包装能力 | Main 为每张图片生成稳定 `naimage-` 幂等键并使用官方兼容 Images JSON/multipart 合同；原生 New API 继续负责鉴权、渠道和计费。Extension 的 queued/running/succeeded/failed、Bearer 仅内存、HMAC owner、结果保留与重启不重放合同继续有效，但不是当前桌面的默认生图路径 |
-| 桌面更新 | updater、`update-release.cjs`、`runtime/access-variant.cjs`、公钥 | 独立更新服务、签名 release manifest 与生产制品；不属于 SparkAI Extension | manifest schema 与 `sparkai_workspace` product 不变；1.0.9 起 canonical 更新安装包固定为 `SparkAI-WorkSpace-Unrestricted-Setup-<version>-x64.exe`，SparkAPI-only 安装包不进入自动更新清单；1.0.8 及以前的已签名清单继续接受历史 `naimage-Setup-*`；Restart ASAR、下载端点和内部兼容身份不变；继续校验 version、minimum version、compatibility、size、SHA-256、Ed25519 signature |
+| 桌面更新 | updater、`update-release.cjs`、`runtime/access-variant.cjs`、公钥 | 独立更新服务、签名 release manifest 与生产制品；不属于 SparkAI Extension | manifest schema 与 `sparkai_workspace` product 不变；2026-12-02 品牌改名后 canonical 更新安装包为新品牌文件 `Sparkvas-Unrestricted-Setup-<version>-x64.exe`（Ed25519 清单校验不依赖文件名前缀），SparkAPI-only 安装包不进入自动更新清单；1.0.8 及以前的已签名清单继续接受历史 `naimage-Setup-*` 与 `SparkAI-WorkSpace-*` 文件名；Restart ASAR、下载端点和内部兼容身份不变；继续校验 version、minimum version、compatibility、size、SHA-256、Ed25519 signature |
 
 跨仓改动不能只凭单仓测试宣布完成；至少在上下文地图中写明另一侧位置和未验证项。
 
@@ -252,7 +252,7 @@ Go 只服务于历史 New API 源码的审计/测试；活跃 `sparkai-extension
 - 当前代码版本：桌面 `1.0.9`（`sparkai_workspace/package.json`），Extension `0.2.1`；本工作区有 Git 元数据，恢复进度时检查实际分支与 dirty worktree。不能凭本地图推断远端状态。
 - 历史正式基线：2026-10-10 的 `v1.0.9` 冻结源码为 `33e3ba12aaeaf142e38865c8bd5b60a0bd7e14d6`；同次正式编排、安装升级和远端资产核验见桌面 PROGRESS 的发布记录。本次仅复核本地 tag/已有报告，没有重新查询或更新远端 Release。
 - 后续渠道、画布和 resize 改动已生成同版本号的本地开发 EXE；当前文件路径/大小/哈希、包内检查及未验证项以 [PROGRESS 顶部](sparkai_workspace/PROGRESS.md) 为入口，不能用本地同名文件替代已发布资产。
-- 发布项目/GitHub Release 展示名决策为 **`SparkAI-WorkSpace`**；应用展示名继续是代码中的 `SparkAI WorkSpace`。仓库地址若仍为 `naMeaning/SparkAI-WorkSpace`，发布前必须在真实 checkout 用 `git remote -v` 复核，不以本地图文档代替远端事实。
+- 2026-12-02 品牌与技术身份改名为 **`Sparkvas`**：发布项目、GitHub 仓库 `naMeaning/Sparkvas`、GitHub Release、应用展示名、`Sparkvas.exe`、安装器与快捷方式统一新品牌；升级兼容 ABI（`appId=org.sparkai.naimage`、`nsis.guid`、`%APPDATA%\naimage`、`.naimage`、`naimage-studio` 更新 product、`naimage-Restart-Update-*`、`naimage-control`、`sparkai.*` 内部 ID）保持不变。远端仓库地址以真实 checkout 的 `git remote -v` 为准，不以本地图文档代替远端事实。
 - Release 资产：Windows x64 Setup、Restart ASAR、签名 `desktop-release.json`、安装包 sidecar 和 `SHA256SUMS.txt`。
 - Setup 与 Restart ASAR 的 SHA-256 以同一 Release 中的 `SHA256SUMS.txt` 和签名 manifest 为准；当前代码的安装包名由 `runtime/access-variant.cjs` 生成，Restart ASAR 保留 `naimage-Restart-Update-*` 兼容前缀。
 - 既有正式版本的 Restart 更新、安装/重装/卸载、数据保留/清理、外部项目保护、失败回滚、Ed25519 签名和制品哈希以对应冻结标签和 Release 归档为准；新的正式发布须在文档同步和源码冻结后由同一次 `corepack pnpm run release:final` 建立完整证据。文档更新不要求重跑已发布的冻结版本。

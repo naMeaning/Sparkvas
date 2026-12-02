@@ -1,4 +1,4 @@
-SparkAI WorkSpace managed archive tool notice
+Sparkvas managed archive tool notice
 
 The Windows x64 archive tool is the unmodified 7-Zip command-line executable
 7za.exe, version 21.07 (2021-12-26), Copyright (C) 1999-2021 Igor Pavlov.
@@ -20,6 +20,6 @@ The accompanying license texts were copied without modification from:
 https://raw.githubusercontent.com/ip7z/7zip/21.07/DOC/License.txt
 https://raw.githubusercontent.com/ip7z/7zip/21.07/DOC/copying.txt
 
-SparkAI WorkSpace launches this separate executable with fixed arguments
+Sparkvas launches this separate executable with fixed arguments
 to audit and extract an explicitly authorized installation archive. It does
 not link the executable into the application or modify its source/binary.
